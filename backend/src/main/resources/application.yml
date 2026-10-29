@@ -1,0 +1,54 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/gearhub}
+    username: ${DATABASE_USER:gearhub}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.starttls.enable: ${SMTP_TLS:false}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+gearhub:
+  public-url: ${PUBLIC_URL:http://localhost:5173}
+  jwt-secret: ${JWT_SECRET}
+  encryption-key: ${ENCRYPTION_KEY}
+  secure-cookie: ${SECURE_COOKIE:true}
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  shipping-fee: ${SHIPPING_FEE:30000}
+  elastic-url: ${ELASTIC_URL:http://localhost:9200}
+  elastic-enabled: ${ELASTIC_ENABLED:false}
+  elastic-index: ${ELASTIC_INDEX:gearhub-products}
+  from-email: ${FROM_EMAIL:no-reply@gearhub.local}
+  mock-payments: ${MOCK_PAYMENTS:false}
+  require-staff-mfa: ${REQUIRE_STAFF_MFA:true}
+  bootstrap-email: ${BOOTSTRAP_EMAIL:}
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:}
+  vnpay:
+    merchant: ${VNPAY_TMN_CODE:}
+    secret: ${VNPAY_HASH_SECRET:}
+    url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html

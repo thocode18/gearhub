@@ -1,0 +1,8 @@
+# Use together with compose.yaml when running Java/Vue directly on the host.
+services:
+  postgres:
+    ports: ['127.0.0.1:5432:5432']
+  elasticsearch:
+    ports: ['127.0.0.1:9200:9200']
+  mailpit:
+    ports: ['127.0.0.1:1025:1025']
