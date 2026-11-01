@@ -1,5 +1,7 @@
 # Học từ bản mẫu
 
+Quy trình mỗi bài một session nằm ở [PLAN.md](../PLAN.md), chia lộ trình bên dưới thành L01–L32. Đọc [PROGRESS.md](../PROGRESS.md) để biết điểm tiếp tục và dùng [hướng dẫn session](sessions/README.md) để mở, tạm dừng hoặc bàn giao bài học. Tài liệu này giữ vai trò định hướng 12 chặng; tiến độ thực tế chỉ cập nhật trong PROGRESS.
+
 Nhịp tham khảo 8–12 giờ/tuần, tổng 360–480 giờ. Không cần đua tiến độ. Mỗi tuần dành khoảng 2 giờ đọc/thiết kế, 5 giờ tự code, 2 giờ test/debug, 1 giờ review/ghi chép.
 
 Đừng đọc toàn repository một lượt. Với mỗi chặng: thử hành vi trên UI → viết giả thuyết → tìm controller/service/test → sửa một biến thể nhỏ → tự giải thích nguyên nhân và đánh đổi.

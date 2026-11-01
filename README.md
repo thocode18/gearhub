@@ -113,6 +113,7 @@ E2E dùng database ứng dụng local để đăng ký khách mẫu và đặt �
 
 ## Tài liệu học
 
+- [Kế hoạch học theo từng session](PLAN.md), [tiến độ](PROGRESS.md) và [prompt mở/kết thúc bài](docs/sessions/README.md)
 - [Mô tả sản phẩm và acceptance criteria](docs/product.md)
 - [Kiến trúc, ERD, transaction và quyết định thiết kế](docs/architecture.md)
 - [API contract](docs/api.md), [OpenAPI JSON](backend/src/main/resources/static/openapi.json)
