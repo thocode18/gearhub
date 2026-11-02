@@ -1,15 +1,14 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 01/11/2026 (Asia/Bangkok).
+Cập nhật: 02/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Vai trò session hiện tại: session chính, điều phối kế hoạch.
-- Bài đang học: chưa có bài nào được ghi nhận bắt đầu.
-- Bài đề xuất: **L01 — Khám phá GearHub và mô tả sản phẩm**.
-- Ghi chú bài đầu: [L01](docs/sessions/L01-kham-pha-san-pham.md), hiện chỉ là phiếu hướng dẫn.
-- Việc tiếp theo: thêm/mở project `D:\Project\gearhub` trong Codex, tạo session L01 và dùng prompt trong [hướng dẫn session](docs/sessions/README.md).
-- Vướng mắc học tập được báo cáo: chưa có.
+- Vai trò session cập nhật: session bài học L01; session chính giữ vai trò điều phối.
+- Bài vừa hoàn thành: **L01 — Khám phá GearHub và mô tả sản phẩm**, review đạt ngày 02/11/2026.
+- Ghi chú: [L01](docs/sessions/L01-kham-pha-san-pham.md); brief, phần bổ sung, báo cáo MOCK và review đã lưu.
+- Việc tiếp theo: session chính đọc bàn giao và chọn **L02 — User stories, acceptance criteria và luồng lỗi**; L02 chưa bắt đầu.
+- Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
 
@@ -29,7 +28,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 
 | Bài | Trạng thái | Bắt đầu | Hoàn thành | Ghi chú / bằng chứng |
 |---|---|---|---|---|
-| L01 | NOT_STARTED | — | — | [Phiếu bài](docs/sessions/L01-kham-pha-san-pham.md); chưa có bài làm |
+| L01 | DONE | 01/11/2026 | 02/11/2026 | [Brief, thực hành và review](docs/sessions/L01-kham-pha-san-pham.md); đạt đầu ra theo PLAN |
 | L02 | NOT_STARTED | — | — | — |
 | L03 | NOT_STARTED | — | — | — |
 | L04 | NOT_STARTED | — | — | — |
@@ -70,9 +69,25 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 
 ## Backlog ngoài bài đang học
 
-Chưa ghi nhận thêm đầu việc ngoài kế hoạch. Bổ sung ở đây khi có phát hiện trong session bài học, kèm bài liên quan và lý do cần xử lý.
+- L01 → L06/L16: người học muốn phản hồi rõ sau thêm giỏ (thông báo hoặc chuyển trang); cần thống nhất UX trước triển khai.
+- L01 → L06/L08: người học thấy menu sơ sài, bộ lọc làm cuộn lên đầu; chưa tái hiện, cần xác định hành vi mong muốn.
+- L01 → L03: start-local chạy npm ci khi frontend có thể vẫn giữ native binding; log npm xác nhận EPERM, nguyên nhân khóa file là giả thuyết. Xem xét dừng đúng frontend trước cài thư viện; chưa sửa script.
+- L01 → L04/L12/L29: giải thích request đăng nhập, HTTPS và lưu mật khẩu; việc thấy payload trong DevTools không tự chứng minh có lỗ hổng. Chưa audit triển khai.
 
 ## Nhật ký bàn giao
+
+### 02/11/2026 — L01 đạt tiêu chí sau bổ sung
+
+- Người học giải thích đúng vai trò, hai SKU Keychron K2 và tồn Brown giảm riêng khi giao một chiếc Brown.
+- Brief đã có luồng mua và phạm vi; review đính chính Google/VNPAY đã có code nhưng chưa kiểm chứng provider thật.
+- Kết hợp báo cáo MOCK và câu hỏi/tình huống thực tế, L01 chuyển DONE. Chỉ cập nhật tài liệu và kiểm tra diff; không có kiểm chứng triển khai mới.
+- Đề xuất L02 cho session chính; không tự mở bài hoặc session tiếp theo. Backlog giữ nguyên.
+
+### 02/11/2026 — Review bản brief L01
+
+- Người học báo hoàn thành MOCK: đơn Chờ xác nhận, tiền Đã thanh toán; có ảnh đơn COD trước đó.
+- Đã nhận brief, review và ghi các đề xuất cải thiện; giữ IN_PROGRESS vì còn nội dung cần bổ sung.
+- Chưa sửa code, chưa chạy test ứng dụng; không đánh dấu lỗi môi trường đã được khắc phục.
 
 ### 01/11/2026 — Thiết lập quy trình session
 
@@ -80,5 +95,11 @@ Chưa ghi nhận thêm đầu việc ngoài kế hoạch. Bổ sung ở đây kh
 - Chỉ chuẩn bị quy trình; chưa mở session bài học hoặc ghi nhận bài làm.
 - Danh sách project của Codex tại thời điểm kiểm tra chưa có GearHub; cần chọn đúng thư mục để các session sau đọc được cùng tài liệu.
 - Bước tiếp theo: mở session L01. Chưa tự đánh dấu bất kỳ bài nào `DONE`.
+
+### 01/11/2026 — Bắt đầu session L01
+
+- Đã đọc ngữ cảnh trong repository, ghi nhận nhánh `main` tại `6e827f9`; working tree sạch trước cập nhật tài liệu.
+- L01 chuyển sang `IN_PROGRESS`; chưa có bằng chứng hoàn thành đầu ra học tập.
+- Bước tiếp theo: người học quan sát một sản phẩm và các biến thể trên website local. Chưa kiểm chứng trạng thái dịch vụ trong buổi này.
 
 Khi cập nhật, thêm một mục ngày/bài gồm kết quả thực tế, ghi chú, câu hỏi còn lại và bước tiếp theo. Giữ lịch sử; nếu kết quả cũ sai, thêm mục đính chính và sửa trạng thái tóm tắt.
