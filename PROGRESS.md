@@ -1,13 +1,13 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 02/11/2026 (Asia/Bangkok).
+Cập nhật: 04/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Vai trò session cập nhật: session bài học L01; session chính giữ vai trò điều phối.
-- Bài vừa hoàn thành: **L01 — Khám phá GearHub và mô tả sản phẩm**, review đạt ngày 02/11/2026.
-- Ghi chú: [L01](docs/sessions/L01-kham-pha-san-pham.md); brief, phần bổ sung, báo cáo MOCK và review đã lưu.
-- Việc tiếp theo: session chính đọc bàn giao và chọn **L02 — User stories, acceptance criteria và luồng lỗi**; L02 chưa bắt đầu.
+- Vai trò session cập nhật: session bài học L02; session chính giữ vai trò điều phối.
+- Bài vừa hoàn thành: **L02 — User stories, acceptance criteria và luồng lỗi**, review đạt ngày 04/11/2026.
+- Ghi chú: [L02](docs/sessions/L02-user-stories-acceptance-criteria.md); 3 stories, tiêu chí và quá trình sửa sau review đã lưu. L01 vẫn DONE, bằng chứng giữ nguyên.
+- Việc tiếp theo: session chính đọc bàn giao L02 và chọn bài tiếp theo theo PLAN (L03); L03 chưa bắt đầu.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -29,7 +29,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | Bài | Trạng thái | Bắt đầu | Hoàn thành | Ghi chú / bằng chứng |
 |---|---|---|---|---|
 | L01 | DONE | 01/11/2026 | 02/11/2026 | [Brief, thực hành và review](docs/sessions/L01-kham-pha-san-pham.md); đạt đầu ra theo PLAN |
-| L02 | NOT_STARTED | — | — | — |
+| L02 | DONE | 03/11/2026 | 04/11/2026 | [Bài làm và review](docs/sessions/L02-user-stories-acceptance-criteria.md); 3 stories, Given/When/Then mua hàng, hết hàng, hủy đơn |
 | L03 | NOT_STARTED | — | — | — |
 | L04 | NOT_STARTED | — | — | — |
 | L05 | NOT_STARTED | — | — | — |
@@ -75,6 +75,20 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L01 → L04/L12/L29: giải thích request đăng nhập, HTTPS và lưu mật khẩu; việc thấy payload trong DevTools không tự chứng minh có lỗ hổng. Chưa audit triển khai.
 
 ## Nhật ký bàn giao
+
+### 04/11/2026 — L02 đạt tiêu chí sau review
+
+- Có 3 user stories và tiêu chí MOCK thành công, hết hàng, hủy đơn chưa thanh toán, từ chối hủy đơn đã giao, đặt mua COD thành công.
+- Người học giải thích được story và acceptance criteria; tự sửa bản COD sau review thành Đặt hàng thành công / Chờ xác nhận / Chưa thanh toán. Cần tiếp tục củng cố phân biệt đặt hàng với thanh toán ở các bài sau.
+- Các tiêu chí là hành vi mong muốn, chưa có kiểm chứng ứng dụng mới. Review phân tích đủ điều kiện DONE theo PLAN; mức hỗ trợ của trợ giảng được ghi trong L02.
+- Chỉ cập nhật tài liệu, giữ nguyên bằng chứng L01 và backlog. Bàn giao session chính chọn bài tiếp theo; chưa mở L03.
+
+### 03/11/2026 — Bắt đầu L02
+
+- Đọc hướng dẫn, kế hoạch, tiến độ, mẫu ghi chú và bàn giao L01; giữ nguyên trạng thái và bằng chứng L01.
+- Working tree sạch khi bắt đầu; nhánh `main`, commit `e3321e5`.
+- Tạo ghi chú L02, chuyển sang IN_PROGRESS. Chưa có bài làm L02; bước đầu là tự viết user story mua hàng từ brief L01.
+- Chỉ cập nhật tài liệu; không khởi động hệ thống, sửa code hay chạy test ứng dụng. Backlog giữ nguyên.
 
 ### 02/11/2026 — L01 đạt tiêu chí sau bổ sung
 
