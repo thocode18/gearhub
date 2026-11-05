@@ -1,13 +1,14 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 04/11/2026 (Asia/Bangkok).
+Cập nhật: 05/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Vai trò session cập nhật: session bài học L02; session chính giữ vai trò điều phối.
-- Bài vừa hoàn thành: **L02 — User stories, acceptance criteria và luồng lỗi**, review đạt ngày 04/11/2026.
-- Ghi chú: [L02](docs/sessions/L02-user-stories-acceptance-criteria.md); 3 stories, tiêu chí và quá trình sửa sau review đã lưu. L01 vẫn DONE, bằng chứng giữ nguyên.
-- Việc tiếp theo: session chính đọc bàn giao L02 và chọn bài tiếp theo theo PLAN (L03); L03 chưa bắt đầu.
+- Vai trò session cập nhật: session bài học L03; session chính giữ vai trò điều phối.
+- Bài vừa hoàn thành: **L03 — Môi trường Java/Vue/PostgreSQL và portable**, review đạt ngày 05/11/2026.
+- Ghi chú: [L03](docs/sessions/L03-moi-truong-portable.md); kiểm tra công cụ, chạy/dừng, đọc log, giải thích DATABASE_URL và proxy. Giữ nguyên bằng chứng DONE của L01/L02.
+- Trạng thái local theo kết quả cuối người học gửi: 5173/8080/55432 đều không nhận kết nối TCP. Không có kiểm chứng mới về Mailpit/Elasticsearch.
+- Việc tiếp theo: session chính đọc bàn giao L03 và chọn bài tiếp theo theo PLAN (L04); L04 chưa bắt đầu. Khi demo tiếp cần khởi động ứng dụng, lưu ý PowerShell và quyền thực tế.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -30,7 +31,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 |---|---|---|---|---|
 | L01 | DONE | 01/11/2026 | 02/11/2026 | [Brief, thực hành và review](docs/sessions/L01-kham-pha-san-pham.md); đạt đầu ra theo PLAN |
 | L02 | DONE | 03/11/2026 | 04/11/2026 | [Bài làm và review](docs/sessions/L02-user-stories-acceptance-criteria.md); 3 stories, Given/When/Then mua hàng, hết hàng, hủy đơn |
-| L03 | NOT_STARTED | — | — | — |
+| L03 | DONE | 05/11/2026 | 05/11/2026 | [Môi trường portable và review](docs/sessions/L03-moi-truong-portable.md); đủ đầu ra theo PLAN, mức hỗ trợ và giới hạn đã ghi |
 | L04 | NOT_STARTED | — | — | — |
 | L05 | NOT_STARTED | — | — | — |
 | L06 | NOT_STARTED | — | — | — |
@@ -73,8 +74,26 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L01 → L06/L08: người học thấy menu sơ sài, bộ lọc làm cuộn lên đầu; chưa tái hiện, cần xác định hành vi mong muốn.
 - L01 → L03: start-local chạy npm ci khi frontend có thể vẫn giữ native binding; log npm xác nhận EPERM, nguyên nhân khóa file là giả thuyết. Xem xét dừng đúng frontend trước cài thư viện; chưa sửa script.
 - L01 → L04/L12/L29: giải thích request đăng nhập, HTTPS và lưu mật khẩu; việc thấy payload trong DevTools không tự chứng minh có lỗ hổng. Chưa audit triển khai.
+- L03 → bảo trì môi trường: stop-local bỏ qua Java/Node khi Path trống, không báo rõ; lần dừng PostgreSQL thứ hai báo thiếu postmaster.pid. Đã thực hành dừng thành công sau khi đọc được Path ở cửa sổ mới, chưa sửa script. Kiểm tra trước đó là PowerShell 5.1 64-bit, IsAdmin=False; chưa xác nhận dùng PowerShell 7. Xem L03 trước khi xử lý tiếp.
+- L03 → điều tra khi tái hiện: PostgreSQL từng gián đoạn rồi phục hồi theo log 05/11; chưa xác định nguyên nhân. Không đồng nhất với giả thuyết EPERM. Lần npm ci người học gửi thành công, nhưng không chứng minh lỗi EPERM cũ đã được sửa.
+- L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 05/11/2026 — L03 đạt tiêu chí sau review
+
+- Người học tự chạy lệnh kiểm tra Java/Node portable, start-local, đọc log, kiểm tra PID/Path và stop-local; kiểm tra cuối 5173/8080/55432 đều False. Hướng dẫn chẩn đoán và giới hạn bằng chứng lưu trong L03.
+- Giải thích đúng host/port/database, tình huống thiếu DATABASE_URL dùng mặc định 5432 và proxy cần đổi theo cổng backend. Trợ giảng đã giải thích application.yml, quá trình đặt/kế thừa biến môi trường và chuỗi lỗi kết nối.
+- Đủ đầu ra L03 theo PLAN; chỉ cập nhật tài liệu, kiểm tra diff và liên kết, không sửa code hoặc chạy test tự động. Không coi lỗi script/provider/hạ tầng đã được khắc phục.
+- L01/L02 giữ DONE; bàn giao session chính chọn L04, chưa tự mở bài hoặc tạo chat mới.
+
+### 05/11/2026 — Bắt đầu L03
+
+- Người học yêu cầu bắt đầu; đọc ngữ cảnh, README, bàn giao L02 và script chọn công cụ portable.
+- Working tree sạch trước cập nhật; nhánh `main`, commit `c872248`.
+- Tạo ghi chú L03, chuyển IN_PROGRESS; chưa có kết quả thực hành của người học.
+- Chỉ cập nhật tài liệu; chưa chạy công cụ môi trường, dịch vụ hay test. EPERM là triệu chứng lịch sử; giả thuyết frontend giữ file chưa được xác nhận.
+- Bước tiếp theo: kiểm tra phiên bản Java/Node và đường dẫn lệnh, rồi học chạy/dừng, đọc log và cấu hình kết nối.
 
 ### 04/11/2026 — L02 đạt tiêu chí sau review
 
