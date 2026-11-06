@@ -1,14 +1,11 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 05/11/2026 (Asia/Bangkok).
+Cập nhật: 06/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Vai trò session cập nhật: session bài học L03; session chính giữ vai trò điều phối.
-- Bài vừa hoàn thành: **L03 — Môi trường Java/Vue/PostgreSQL và portable**, review đạt ngày 05/11/2026.
-- Ghi chú: [L03](docs/sessions/L03-moi-truong-portable.md); kiểm tra công cụ, chạy/dừng, đọc log, giải thích DATABASE_URL và proxy. Giữ nguyên bằng chứng DONE của L01/L02.
-- Trạng thái local theo kết quả cuối người học gửi: 5173/8080/55432 đều không nhận kết nối TCP. Không có kiểm chứng mới về Mailpit/Elasticsearch.
-- Việc tiếp theo: session chính đọc bàn giao L03 và chọn bài tiếp theo theo PLAN (L04); L04 chưa bắt đầu. Khi demo tiếp cần khởi động ứng dụng, lưu ý PowerShell và quyền thực tế.
+- Bài vừa hoàn thành: [L04 — HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md), review đạt ngày 06/11/2026. Người học theo dõi GET chi tiết, giải thích response và thử slug sai (404).
+- Quan sát local gần nhất: người học nhận được JSON sản phẩm qua cổng 5173. Bàn giao session chính chọn bài tiếp theo (L05 theo PLAN).
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -32,7 +29,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L01 | DONE | 01/11/2026 | 02/11/2026 | [Brief, thực hành và review](docs/sessions/L01-kham-pha-san-pham.md); đạt đầu ra theo PLAN |
 | L02 | DONE | 03/11/2026 | 04/11/2026 | [Bài làm và review](docs/sessions/L02-user-stories-acceptance-criteria.md); 3 stories, Given/When/Then mua hàng, hết hàng, hủy đơn |
 | L03 | DONE | 05/11/2026 | 05/11/2026 | [Môi trường portable và review](docs/sessions/L03-moi-truong-portable.md); đủ đầu ra theo PLAN, mức hỗ trợ và giới hạn đã ghi |
-| L04 | NOT_STARTED | — | — | — |
+| L04 | DONE | 06/11/2026 | 06/11/2026 | [HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md) |
 | L05 | NOT_STARTED | — | — | — |
 | L06 | NOT_STARTED | — | — | — |
 | L07 | NOT_STARTED | — | — | — |
@@ -79,6 +76,14 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 06/11/2026 — Review đạt L04
+
+- Đã review request thành công, JSON lỗi 404, header và query theo kết quả người học gửi. Chi tiết trong ghi chú L04.
+
+### 06/11/2026 — Mở bài L04
+
+- Đã đối chiếu slug mẫu và đường dẫn API chi tiết. Chờ kết quả kiểm tra cổng đầu buổi của người học.
 
 ### 05/11/2026 — L03 đạt tiêu chí sau review
 
