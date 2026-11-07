@@ -1,11 +1,12 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 06/11/2026 (Asia/Bangkok).
+Cập nhật: 07/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Bài vừa hoàn thành: [L04 — HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md), review đạt ngày 06/11/2026. Người học theo dõi GET chi tiết, giải thích response và thử slug sai (404).
-- Quan sát local gần nhất: người học nhận được JSON sản phẩm qua cổng 5173. Bàn giao session chính chọn bài tiếp theo (L05 theo PLAN).
+- Bài vừa hoàn thành: [L05 — ERD, SQL, product/SKU và tồn kho](docs/sessions/L05-erd-sql-ton-kho.md), review đạt 07/11/2026. Người học hoàn thiện quan hệ cốt lõi sau gợi ý, chạy SELECT/JOIN và giải thích các tình huống tồn kho.
+- Bằng chứng mới nhất: output SQL người học gửi cho Keychron K2, Brown stock/reserved/available = 20/4/16; Red = 15/0/15. Có psql 18.3 trên máy; kết quả TCP False trước thực hành không phản ánh trạng thái sau đó.
+- Điểm tiếp tục: bàn giao session chính chọn bài; L06 tiếp theo trong PLAN, chưa bắt đầu. Ôn phân biệt giỏ/đơn với từng dòng hàng ở các bài sau.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -30,7 +31,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L02 | DONE | 03/11/2026 | 04/11/2026 | [Bài làm và review](docs/sessions/L02-user-stories-acceptance-criteria.md); 3 stories, Given/When/Then mua hàng, hết hàng, hủy đơn |
 | L03 | DONE | 05/11/2026 | 05/11/2026 | [Môi trường portable và review](docs/sessions/L03-moi-truong-portable.md); đủ đầu ra theo PLAN, mức hỗ trợ và giới hạn đã ghi |
 | L04 | DONE | 06/11/2026 | 06/11/2026 | [HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md) |
-| L05 | NOT_STARTED | — | — | — |
+| L05 | DONE | 07/11/2026 | 07/11/2026 | [Bài làm và review ERD, SQL, tồn kho](docs/sessions/L05-erd-sql-ton-kho.md); mức hỗ trợ và kết quả SQL đã ghi |
 | L06 | NOT_STARTED | — | — | — |
 | L07 | NOT_STARTED | — | — | — |
 | L08 | NOT_STARTED | — | — | — |
@@ -67,6 +68,8 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 
 ## Backlog ngoài bài đang học
 
+- L05 → môi trường terminal: nhãn tiếng Việt trong output psql bị lỗi hiển thị; chưa kiểm tra encoding/client hoặc dữ liệu gốc, chưa sửa. Không kết luận dữ liệu lưu bị hỏng.
+
 - L01 → L06/L16: người học muốn phản hồi rõ sau thêm giỏ (thông báo hoặc chuyển trang); cần thống nhất UX trước triển khai.
 - L01 → L06/L08: người học thấy menu sơ sài, bộ lọc làm cuộn lên đầu; chưa tái hiện, cần xác định hành vi mong muốn.
 - L01 → L03: start-local chạy npm ci khi frontend có thể vẫn giữ native binding; log npm xác nhận EPERM, nguyên nhân khóa file là giả thuyết. Xem xét dừng đúng frontend trước cài thư viện; chưa sửa script.
@@ -76,6 +79,18 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 07/11/2026 — Review đạt L05
+
+- Người học biểu diễn đúng bốn quan hệ 1–N cốt lõi và khóa nối orders/skus với order_items sau ví dụ và gợi ý. Các nhầm lẫn ban đầu và mức hỗ trợ lưu trong L05.
+- Có output SQL Keychron K2 do người học gửi; giải thích đúng stock/reserved/available qua tình huống giữ và xuất hàng. Đủ đầu ra PLAN, chuyển DONE.
+- Chỉ cập nhật tài liệu, không chạy test ứng dụng hoặc chạy lại SQL của người học. Lỗi hiển thị tiếng Việt giữ ở backlog; bàn giao session chính, chưa mở L06.
+
+### 07/11/2026 — Mở bài L05
+
+- Đọc ngữ cảnh, bàn giao L04, architecture và migration V1; working tree sạch, nhánh `main` tại `06bc64a`.
+- Tạo ghi chú L05 theo TEMPLATE, chuyển IN_PROGRESS. Chưa có bài làm L05; bắt đầu từ dự đoán quan hệ Keychron K2 và biến thể.
+- Chỉ cập nhật tài liệu; chưa truy vấn database, kiểm tra dịch vụ hoặc chạy test ứng dụng.
 
 ### 06/11/2026 — Review đạt L04
 
