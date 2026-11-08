@@ -4,9 +4,9 @@ Cập nhật: 08/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Bài vừa hoàn thành: [L06 — Thiết kế UI và API contract](docs/sessions/L06-ui-api-contract.md), review đạt 08/11/2026.
-- Bằng chứng mới nhất: phác thảo bằng chữ trang sản phẩm/checkout, trạng thái UI, contract GET chi tiết sản phẩm gồm thành công 200 và lỗi 404; người học giải thích vai trò wireframe/contract. Đã đối chiếu mã nguồn; không chạy lại ứng dụng/API.
-- Điểm tiếp tục: bàn giao session chính review/chọn bài; L07 — Git: issue, branch, commit và review tiếp theo trong PLAN, chưa bắt đầu.
+- Bài vừa hoàn thành: [L07 — Git: issue, branch, commit và review](docs/sessions/L07-git-issue-branch-commit-review.md), review đạt 08/11/2026.
+- Bằng chứng mới nhất: nhánh `codex/l07-git-practice`, commit `0ae8690` thêm file L07; người học viết issue, stage riêng file, tự review và giải thích working tree/staging/commit/remote. Mức hỗ trợ và giới hạn bằng chứng lưu trong L07.
+- Điểm tiếp tục: bàn giao session chính review/chọn bài; L08 — Đọc Vue theo luồng chi tiết sản phẩm tiếp theo trong PLAN, chưa bắt đầu. Cập nhật hoàn thành trong PROGRESS và L07 chưa stage/commit; chưa push.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -33,7 +33,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L04 | DONE | 06/11/2026 | 06/11/2026 | [HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md) |
 | L05 | DONE | 07/11/2026 | 07/11/2026 | [Bài làm và review ERD, SQL, tồn kho](docs/sessions/L05-erd-sql-ton-kho.md); mức hỗ trợ và kết quả SQL đã ghi |
 | L06 | DONE | 07/11/2026 | 08/11/2026 | [Bài làm và review UI/API contract](docs/sessions/L06-ui-api-contract.md); đạt đầu ra qua phác thảo bằng chữ và review mã nguồn |
-| L07 | NOT_STARTED | — | — | — |
+| L07 | DONE | 08/11/2026 | 08/11/2026 | [Bài làm Git và review](docs/sessions/L07-git-issue-branch-commit-review.md); commit 0ae8690, đủ đầu ra PLAN |
 | L08 | NOT_STARTED | — | — | — |
 | L09 | NOT_STARTED | — | — | — |
 | L10 | NOT_STARTED | — | — | — |
@@ -79,6 +79,20 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 08/11/2026 — Review đạt L07
+
+- Người học thực hành trên nhánh `codex/l07-git-practice`, viết issue tài liệu phản hồi thêm giỏ, stage riêng file L07 và tạo commit `0ae8690` (một file, 75 dòng).
+- Giải thích đúng working tree/staging, nhánh không tự commit, file chưa stage không vào commit, và commit chưa push chưa được gửi lên remote. Tự review phạm vi, lý do, cách kiểm tra và xác nhận chỉ thay đổi tài liệu.
+- Trợ giảng kiểm tra local và review đủ đầu ra PLAN; hướng dẫn lệnh, chỉnh issue theo yêu cầu, mức hỗ trợ và giới hạn bằng chứng ghi trong L07. Không chạy test ứng dụng hoặc kiểm tra GitHub.
+- Chuyển L07 DONE; ghi chú hoàn thành và PROGRESS chưa commit. Chưa push, merge hoặc mở L08; bàn giao session chính.
+
+### 08/11/2026 — Mở bài L07
+
+- Nhận bàn giao sau L06; đọc hướng dẫn, PLAN, tiến độ, README session, TEMPLATE và ghi chú L06.
+- Quan sát trước cập nhật: working tree sạch, nhánh `main`, commit `05e2cae`; status hiển thị upstream `origin/main`. Chưa kiểm tra remote trực tiếp hoặc fetch.
+- Tạo ghi chú L07, chuyển IN_PROGRESS; chưa có bài làm Git của người học. Bước đầu là tự chạy và giải thích `git status`.
+- Chỉ sửa tài liệu tiến độ; giữ nguyên L06. Các thao tác tạo nhánh, sửa bài tập, stage và commit dành cho người học thực hành từng bước.
 
 ### 08/11/2026 — Review đạt L06
 
