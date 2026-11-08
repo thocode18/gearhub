@@ -1,12 +1,12 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 07/11/2026 (Asia/Bangkok).
+Cập nhật: 08/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Bài vừa hoàn thành: [L05 — ERD, SQL, product/SKU và tồn kho](docs/sessions/L05-erd-sql-ton-kho.md), review đạt 07/11/2026. Người học hoàn thiện quan hệ cốt lõi sau gợi ý, chạy SELECT/JOIN và giải thích các tình huống tồn kho.
-- Bằng chứng mới nhất: output SQL người học gửi cho Keychron K2, Brown stock/reserved/available = 20/4/16; Red = 15/0/15. Có psql 18.3 trên máy; kết quả TCP False trước thực hành không phản ánh trạng thái sau đó.
-- Điểm tiếp tục: bàn giao session chính chọn bài; L06 tiếp theo trong PLAN, chưa bắt đầu. Ôn phân biệt giỏ/đơn với từng dòng hàng ở các bài sau.
+- Bài vừa hoàn thành: [L06 — Thiết kế UI và API contract](docs/sessions/L06-ui-api-contract.md), review đạt 08/11/2026.
+- Bằng chứng mới nhất: phác thảo bằng chữ trang sản phẩm/checkout, trạng thái UI, contract GET chi tiết sản phẩm gồm thành công 200 và lỗi 404; người học giải thích vai trò wireframe/contract. Đã đối chiếu mã nguồn; không chạy lại ứng dụng/API.
+- Điểm tiếp tục: bàn giao session chính review/chọn bài; L07 — Git: issue, branch, commit và review tiếp theo trong PLAN, chưa bắt đầu.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -32,7 +32,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L03 | DONE | 05/11/2026 | 05/11/2026 | [Môi trường portable và review](docs/sessions/L03-moi-truong-portable.md); đủ đầu ra theo PLAN, mức hỗ trợ và giới hạn đã ghi |
 | L04 | DONE | 06/11/2026 | 06/11/2026 | [HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md) |
 | L05 | DONE | 07/11/2026 | 07/11/2026 | [Bài làm và review ERD, SQL, tồn kho](docs/sessions/L05-erd-sql-ton-kho.md); mức hỗ trợ và kết quả SQL đã ghi |
-| L06 | NOT_STARTED | — | — | — |
+| L06 | DONE | 07/11/2026 | 08/11/2026 | [Bài làm và review UI/API contract](docs/sessions/L06-ui-api-contract.md); đạt đầu ra qua phác thảo bằng chữ và review mã nguồn |
 | L07 | NOT_STARTED | — | — | — |
 | L08 | NOT_STARTED | — | — | — |
 | L09 | NOT_STARTED | — | — | — |
@@ -70,7 +70,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 
 - L05 → môi trường terminal: nhãn tiếng Việt trong output psql bị lỗi hiển thị; chưa kiểm tra encoding/client hoặc dữ liệu gốc, chưa sửa. Không kết luận dữ liệu lưu bị hỏng.
 
-- L01 → L06/L16: người học muốn phản hồi rõ sau thêm giỏ (thông báo hoặc chuyển trang); cần thống nhất UX trước triển khai.
+- L01 → L06/L16: L06 đã chọn toast sau thêm giỏ và số trên giỏ đếm SKU khác nhau; chưa triển khai hoặc kiểm chứng UI hiện tại. Chi tiết cùng các đề xuất ảnh slide, so sánh/đánh giá và checkout ở ghi chú L06; API chi tiết hiện có một image_url, cần bổ sung dữ liệu nếu triển khai slide nhiều ảnh.
 - L01 → L06/L08: người học thấy menu sơ sài, bộ lọc làm cuộn lên đầu; chưa tái hiện, cần xác định hành vi mong muốn.
 - L01 → L03: start-local chạy npm ci khi frontend có thể vẫn giữ native binding; log npm xác nhận EPERM, nguyên nhân khóa file là giả thuyết. Xem xét dừng đúng frontend trước cài thư viện; chưa sửa script.
 - L01 → L04/L12/L29: giải thích request đăng nhập, HTTPS và lưu mật khẩu; việc thấy payload trong DevTools không tự chứng minh có lỗ hổng. Chưa audit triển khai.
@@ -79,6 +79,20 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 08/11/2026 — Review đạt L06
+
+- Người học hoàn thiện phác thảo sản phẩm/checkout bằng chữ, trạng thái loading/rỗng/lỗi/thành công/phiên hết hạn và contract GET chi tiết sản phẩm với 200/404.
+- Giải thích được vai trò wireframe và thỏa thuận FE/BE; mức gợi ý, lỗi ban đầu và review lưu trong L06. Đủ đầu ra PLAN, chuyển DONE.
+- Chỉ cập nhật tài liệu; đối chiếu CatalogController/CatalogService và types.ts, chưa chạy API hoặc test ứng dụng. Đề xuất UX chưa triển khai.
+- Bàn giao session chính; L07 tiếp theo theo PLAN, chưa tự mở bài hoặc tạo chat.
+
+### 07/11/2026 — Mở bài L06
+
+- Nhận bàn giao từ session chính sau L05; đọc hướng dẫn, kế hoạch, tiến độ, mẫu ghi chú, L02/L04/L05 và docs/api.md.
+- Working tree sạch trước cập nhật; nhánh `main`, commit `a269af1`. Tạo ghi chú L06 theo TEMPLATE, chuyển IN_PROGRESS.
+- Bắt đầu bằng lựa chọn thông tin/thao tác cho trang Keychron K2; chưa có bài làm L06. Tiếp theo là phác thảo sản phẩm/checkout, trạng thái UI và contract một API.
+- Chỉ cập nhật tài liệu, chưa chạy ứng dụng, SQL hoặc test; các kết quả L02/L04/L05 là bằng chứng lịch sử.
 
 ### 07/11/2026 — Review đạt L05
 
