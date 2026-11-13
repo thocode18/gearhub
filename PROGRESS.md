@@ -1,12 +1,13 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 08/11/2026 (Asia/Bangkok).
+Cập nhật: 13/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Bài vừa hoàn thành: [L07 — Git: issue, branch, commit và review](docs/sessions/L07-git-issue-branch-commit-review.md), review đạt 08/11/2026.
-- Bằng chứng mới nhất: nhánh `codex/l07-git-practice`, commit `0ae8690` thêm file L07; người học viết issue, stage riêng file, tự review và giải thích working tree/staging/commit/remote. Mức hỗ trợ và giới hạn bằng chứng lưu trong L07.
-- Điểm tiếp tục: bàn giao session chính review/chọn bài; L08 — Đọc Vue theo luồng chi tiết sản phẩm tiếp theo trong PLAN, chưa bắt đầu. Cập nhật hoàn thành trong PROGRESS và L07 chưa stage/commit; chưa push.
+- Bài vừa hoàn thành: [L07 — Git cơ bản và mở rộng](docs/sessions/L07-git-issue-branch-commit-review.md), DONE ngày 13/11/2026. Đạt phần cơ bản và cả sáu phần mở rộng qua thực hành có hướng dẫn; mức hỗ trợ và các nhầm lẫn đã sửa lưu trong ghi chú.
+- Bằng chứng mới nhất (13/11): rebase 18cc4b1 → ab0e98a trên nền fc67f50; cherry-pick tạo 77ae0ce, không mang theo guideline.txt; đọc reflog và khôi phục nhánh codex/l07-recovered-review tại 18cc4b1, nội dung đúng, working tree sạch.
+- Điểm tiếp tục: bàn giao session chính review/chọn L08 — Đọc Vue theo luồng chi tiết sản phẩm; chưa mở L08. PLAN, PROGRESS và ghi chú L07 có cập nhật chưa stage/commit. Giữ các repository tập trong .runtime để ôn tập; không tự push, merge hoặc xóa.
+- Quan sát lúc mở rộng: working tree sạch, HEAD `7609bfe`, nhánh `codex/l07-git-practice` có upstream `origin/codex/l07-git-practice`. Thông tin local đã thay đổi so với cuối phần cơ bản; chưa fetch hoặc kiểm tra trực tiếp GitHub.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
 `NOT_STARTED` bên dưới có nghĩa chưa có kết quả học được ghi nhận. Người học có thể đã biết một phần; cần thể hiện bằng giải thích/bài tập để cập nhật.
@@ -33,7 +34,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L04 | DONE | 06/11/2026 | 06/11/2026 | [HTTP, REST, JSON và Network](docs/sessions/L04-http-rest-json-network.md) |
 | L05 | DONE | 07/11/2026 | 07/11/2026 | [Bài làm và review ERD, SQL, tồn kho](docs/sessions/L05-erd-sql-ton-kho.md); mức hỗ trợ và kết quả SQL đã ghi |
 | L06 | DONE | 07/11/2026 | 08/11/2026 | [Bài làm và review UI/API contract](docs/sessions/L06-ui-api-contract.md); đạt đầu ra qua phác thảo bằng chữ và review mã nguồn |
-| L07 | DONE | 08/11/2026 | 08/11/2026 | [Bài làm Git và review](docs/sessions/L07-git-issue-branch-commit-review.md); commit 0ae8690, đủ đầu ra PLAN |
+| L07 | DONE | 08/11/2026 | 13/11/2026 | [Bài làm Git và review](docs/sessions/L07-git-issue-branch-commit-review.md); đạt cơ bản và 6 phần mở rộng có hướng dẫn, đầy đủ mốc thực hành |
 | L08 | NOT_STARTED | — | — | — |
 | L09 | NOT_STARTED | — | — | — |
 | L10 | NOT_STARTED | — | — | — |
@@ -79,6 +80,52 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 13/11/2026 — Review đạt toàn bộ L07 mở rộng
+
+- Người học thực hành rebase nhánh review, cherry-pick riêng một commit, dự đoán đúng không mang theo file của commit cha; tìm vị trí cũ bằng reflog và tạo nhánh khôi phục 18cc4b1.
+- Trợ giảng đối chiếu nhánh/log/reflog/nội dung file với output người học; review đạt phần 6 và toàn bộ phạm vi PLAN mở rộng. Đã giải thích việc viết lại lịch sử chia sẻ không tự chuyển công việc đồng đội sang nền mới.
+- L07 DONE có hướng dẫn: trợ giảng cung cấp lệnh, gợi ý và mẫu PR theo yêu cầu; người học tự thực thi, sửa conflict/review và trả lời câu hỏi. Không khẳng định đã làm độc lập hoặc kiểm chứng UI/provider.
+- Alice hiện ở codex/l07-recovered-review/18cc4b1, sạch; các nhánh review, base và cherry-pick được giữ để ôn. Chỉ cập nhật tài liệu tổng kết, chưa commit/push; bàn giao session chính chọn L08.
+
+### 12/11/2026 — L07: review đạt phần PR
+
+- Người học yêu cầu mẫu PR ngắn; trợ giảng cung cấp theo mẫu .github, ghi rõ tài liệu chưa triển khai UI. Người học thực hành sửa theo góp ý trên nhánh review riêng.
+- Sau hai lần chỉnh câu mô tả và newline cuối file, người học kiểm tra diff/cached diff, commit 18cc4b1 và tự viết mục Kiểm chứng: chỉ thêm một dòng, diff check không lỗi, chưa thử chuyển trang trên ứng dụng.
+- Kiểm tra local xác nhận Alice sạch ở 18cc4b1, commit chỉ thêm một dòng. Review phần 5 đạt có mẫu/gợi ý; chưa tạo PR GitHub. Tiếp tục phần 6 theo PLAN, chưa thực thi rebase/cherry-pick/reflog thay người học.
+
+### 12/11/2026 — L07: review remote và chuyển sang PR
+
+- 11/11: Alice commit a5392a9 rồi push; Bob quan sát trạng thái cũ, fetch thấy behind 1 nhưng file chưa đổi, pull --ff-only đưa nhánh và file tới commit mới.
+- 12/11: Bob có a3d565a chưa push, Alice push 3277e01; Bob push bị từ chối fetch first, fetch thấy phân kỳ 1/1, merge thành 31d544a, giữ cả alice.txt/bob.txt, push thành công; Alice pull fast-forward tới cùng commit.
+- Đã giải thích lại fetch/merge khác pull, origin là tên remote, origin/nhánh là tham chiếu local theo dõi remote, upstream giúp so sánh ahead/behind. Người học xác nhận Alice push không tự cập nhật origin/nhánh tại Bob.
+- Kiểm tra đọc local xác nhận hai clone sạch và remote cùng 31d544a; không truy cập GitHub. Phần 4 đạt có hỗ trợ; phần 5–6 còn thiếu. Đã đọc mẫu PR/feature/bug, giao bài mô tả PR giả lập cho a5392a9.
+
+### 10/11/2026 — L07: review merge/conflict
+
+- Hai nhánh cùng xuất phát ce674ef: toast-short ở 0a35fa5, toast-detail ở bcda384. Người học merge short vào detail, tự sửa conflict, stage và tạo merge commit 93e1056.
+- Review phát hiện mất newline cuối file; người học sửa, diff cached rỗng nhưng merge commit vẫn ghi nhận hai cha. Ban đầu nhầm gộp hai file và diff phản ánh lịch sử; đã giải thích lại, người học xác nhận hai commit khác nhau có thể có diff rỗng. Cần tiếp tục củng cố trong phần remote.
+- Kiểm tra local xác nhận hai cha, nội dung chi tiết và working tree sạch. Chưa thực hành remote tập; bước tiếp theo chuẩn bị bare repository cùng hai clone local.
+
+### 10/11/2026 — L07: review phần sửa sai
+
+- Người học tự chạy các lệnh trong repository tập; có output status/diff/nội dung/log xác nhận bỏ stage giữ file, restore bỏ sửa, amend đổi commit, revert thêm commit hoàn tác và reset ba chế độ.
+- Các mốc: 0849a01 bản gốc; amend 3db3b85 → 9c0085d; revert ce674ef; commit tập 669acad rồi reset soft về ce674ef, mixed/hard giữ cùng HEAD. Trợ giảng kiểm tra lại status/log/reflog và note.txt, khớp bằng chứng.
+- Đã chỉnh hiểu nhầm hard luôn về commit trước và revert tự cập nhật remote; người học xác nhận chưa push thì remote chưa có commit hoàn tác. Review phần 2 đạt với hướng dẫn; phần 3–6 còn thiếu.
+- Tiếp tục merge/conflict trong repository tập; chưa tạo nhánh hay merge cho bài này. Chỉ cập nhật tài liệu GearHub, không làm thay thao tác thực hành.
+
+### 09/11/2026 — L07: lịch sử, so sánh nhánh và chuyển sang sửa sai
+
+- Người học gửi output log/diff, xác nhận đã merge PR trên GitHub; sau fetch, origin/main ở merge commit f9cdaed, main local vẫn 05e2cae, nhánh học tập 7609bfe.
+- Đã review A..B theo hai chiều, phân biệt lịch sử commit với nội dung file: nhánh học tập và origin/main có diff rỗng; so với main local có 2 file, 107 dòng thêm/4 dòng xóa.
+- Người học giải thích đúng local/remote-tracking sau gợi ý; chọn staging area cho bài giữ nội dung nhưng bỏ khỏi commit tiếp theo. Chưa thực hành hoàn tác; tiếp tục theo thứ tự PLAN.
+
+### 08/11/2026 — Mở rộng L07 theo yêu cầu người học
+
+- Người học muốn học đủ các tình huống Git thường gặp trước L08. Cập nhật PLAN với đầu ra lịch sử/so sánh nhánh, sửa sai, merge/conflict, remote, PR/review, rebase/cherry-pick/reflog.
+- Chuyển L07 từ DONE sang IN_PROGRESS do tăng phạm vi, không hủy kết quả phần cơ bản. Tiếp tục cùng chat/ghi chú, chưa mở L08.
+- Kiểm tra mới: working tree sạch trước sửa tài liệu, HEAD 7609bfe, upstream origin/codex/l07-git-practice. Không suy ra trạng thái mới nhất trên server; chưa fetch/push.
+- Ban đầu đề xuất sửa sai trước; người học yêu cầu giữ thứ tự bảng. Đã điều chỉnh để học lịch sử/so sánh nhánh trước, sửa sai sau; chưa có bài làm mở rộng.
 
 ### 08/11/2026 — Review đạt L07
 
