@@ -49,7 +49,7 @@ Thứ tự mặc định từ trên xuống; session chính có thể điều ch
 | L04 | HTTP, REST, JSON và Network | 0, 3 | Theo dõi API chi tiết sản phẩm; giải thích request/response và thử slug không tồn tại |
 | L05 | ERD, SQL, product/SKU và tồn kho | 2 | Vẽ quan hệ cốt lõi, đọc dữ liệu SKU, giải thích `stock`, `reserved`, `available` |
 | L06 | Thiết kế UI và API contract | 2 | Phác thảo trang sản phẩm/checkout, trạng thái UI; viết input/output/lỗi của một API |
-| L07 | Git: issue, branch, commit và review | 3 | Tạo nhánh học tập, commit nhỏ, đọc diff; biết mô tả thay đổi và kiểm tra |
+| L07 | Git: quy trình cá nhân và làm việc nhóm | 3 | Phần cơ bản đã đạt; hoàn thành các tình huống Git mở rộng bên dưới trước L08 |
 | L08 | Đọc Vue theo luồng chi tiết sản phẩm | 3, 5 | Giải thích route, ref/computed/watch, API client và các trạng thái giao diện |
 | L09 | Đọc Java từ controller tới database | 3, 5 | Theo được Controller → Service → Repository/SQL → DTO; thử breakpoint hoặc log |
 | L10 | Thay đổi đầu tiên và component test | 3, 5 | Tự thêm nhãn sắp hết hàng theo `available` 1–3; test các mốc 0, 1, 3, 4 |
@@ -78,6 +78,21 @@ Thứ tự mặc định từ trên xuống; session chính có thể điều ch
 
 L01–L02 ưu tiên hiểu sản phẩm. Khi cần để tiếp tục bài hiện tại, có thể mở bài môi trường sớm hơn. Các bài provider/hạ tầng chỉ hoàn thành sau khi thử thật; có code/config mẫu không thay thế bằng chứng.
 
+## L07 — Phạm vi mở rộng trước L08
+
+Theo yêu cầu người học ngày 08/11/2026, tiếp tục L07 trong cùng ghi chú; giữ bằng chứng phần cơ bản đã đạt (tạo nhánh, commit nhỏ, đọc diff và tự review). Các phần dưới đây học qua dự đoán, tự chạy lệnh, đọc kết quả và giải thích:
+
+| Phần | Nội dung | Bằng chứng hoàn thành |
+|---|---|---|
+| 1 | Đọc lịch sử, HEAD, so sánh nhánh | Đọc log dạng graph; chỉ ra commit chung và thay đổi riêng giữa hai nhánh |
+| 2 | Sửa sai: restore, bỏ stage, amend, revert, reset | Thực hành từng tình huống trên dữ liệu tập; giải thích tác động tới working tree/staging/lịch sử, phân biệt sửa commit local và hoàn tác commit đã chia sẻ |
+| 3 | Merge và conflict | Tạo hai nhánh sửa cùng đoạn, tự giải quyết conflict và kiểm tra kết quả merge |
+| 4 | Remote, upstream, fetch/pull/push | Đồng bộ hai bản sao qua remote tập local; giải thích fetch khác pull, upstream và xử lý push bị từ chối do lịch sử phân kỳ |
+| 5 | Pull request và review | Đọc mẫu .github, soạn mô tả PR, review diff và sửa theo một góp ý; có thể mô phỏng trong ghi chú, tạo PR GitHub thật khi được yêu cầu |
+| 6 | Rebase, cherry-pick, reflog | Rebase nhánh tập, lấy một commit sang nhánh khác, tìm và khôi phục commit bằng reflog; giải thích khi nào tránh viết lại lịch sử đã chia sẻ |
+
+Học đúng thứ tự 1–6 trong bảng theo lựa chọn của người học: lịch sử/so sánh nhánh → sửa sai → merge/conflict → remote → PR/review → rebase/cherry-pick/reflog. Các thao tác hoàn tác/viết lại lịch sử thực hành trong repository tập riêng dưới GearHub, không dùng ghi chú thật hoặc nhánh đã chia sẻ làm dữ liệu bỏ đi. Chỉ đánh dấu L07 DONE khi cả phần cơ bản và các đầu ra mở rộng được review đạt. Không yêu cầu push/publish hay PR GitHub thật để hoàn thành bài; khi người học muốn thực hành trên GitHub, xác định rõ hành động trước khi thực hiện.
+
 ## Điều kiện hoàn thành và bàn giao
 
 Một bài được đánh dấu `DONE` khi người học giải thích được ý chính, hoàn thành đầu ra trong bảng, có kiểm tra phù hợp và ghi chú đủ để tiếp tục. Với bài phân tích, kiểm tra là review brief/user story/sơ đồ; không bắt buộc chạy test code. Với bài sửa code, ghi rõ test đã chạy, kết quả và giới hạn.
@@ -92,5 +107,6 @@ Kết thúc buổi mà còn câu hỏi/bài tập thì giữ `IN_PROGRESS`; bài
 
 ## Lịch sử quyết định
 
+- 08/11/2026: Theo yêu cầu người học, mở rộng L07 với sửa sai, lịch sử/so sánh nhánh, merge/conflict, remote, PR/review, rebase/cherry-pick/reflog trước L08. Giữ kết quả cơ bản đã đạt; L07 trở lại IN_PROGRESS do tăng phạm vi.
 - 01/11/2026: Người học đề xuất session chính điều phối; mỗi bài một session riêng; cuối bài lưu ghi chú và cập nhật tiến độ. Chuẩn hóa các file để hỗ trợ quy trình đó.
 - Các mã L01–L32 là cách chia nhỏ lộ trình hiện có; có thể điều chỉnh ở session chính khi biết rõ nền tảng và kết quả thực hành.
