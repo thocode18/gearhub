@@ -1,12 +1,12 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 13/11/2026 (Asia/Bangkok).
+Cập nhật: 14/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Bài vừa hoàn thành: [L07 — Git cơ bản và mở rộng](docs/sessions/L07-git-issue-branch-commit-review.md), DONE ngày 13/11/2026. Đạt phần cơ bản và cả sáu phần mở rộng qua thực hành có hướng dẫn; mức hỗ trợ và các nhầm lẫn đã sửa lưu trong ghi chú.
-- Bằng chứng mới nhất (13/11): rebase 18cc4b1 → ab0e98a trên nền fc67f50; cherry-pick tạo 77ae0ce, không mang theo guideline.txt; đọc reflog và khôi phục nhánh codex/l07-recovered-review tại 18cc4b1, nội dung đúng, working tree sạch.
-- Điểm tiếp tục: bàn giao session chính review/chọn L08 — Đọc Vue theo luồng chi tiết sản phẩm; chưa mở L08. PLAN, PROGRESS và ghi chú L07 có cập nhật chưa stage/commit. Giữ các repository tập trong .runtime để ôn tập; không tự push, merge hoặc xóa.
+- Bài trước: [L07 — Git cơ bản và mở rộng](docs/sessions/L07-git-issue-branch-commit-review.md), DONE ngày 13/11/2026. Đạt phần cơ bản và cả sáu phần mở rộng qua thực hành có hướng dẫn; mức hỗ trợ và các nhầm lẫn đã sửa lưu trong ghi chú.
+- Bằng chứng L07 (13/11): rebase 18cc4b1 → ab0e98a trên nền fc67f50; cherry-pick tạo 77ae0ce, không mang theo guideline.txt; đọc reflog và khôi phục nhánh codex/l07-recovered-review tại 18cc4b1, nội dung đúng, working tree sạch.
+- Đã hoàn thành [L08 — Đọc Vue theo luồng chi tiết sản phẩm](docs/sessions/L08-vue-chi-tiet-san-pham.md). Review đạt ngày 14/11 qua đọc code và dự đoán hành vi. Bàn giao session chính chọn L09. Khi mở bài, working tree sạch ở `36559af` trên nhánh `codex/l07-git-practice`.
 - Quan sát lúc mở rộng: working tree sạch, HEAD `7609bfe`, nhánh `codex/l07-git-practice` có upstream `origin/codex/l07-git-practice`. Thông tin local đã thay đổi so với cuối phần cơ bản; chưa fetch hoặc kiểm tra trực tiếp GitHub.
 - Câu hỏi đào sâu về request đăng nhập/HTTPS chuyển sang L04/L12/L29; các đề xuất UI giữ ở backlog.
 
@@ -35,7 +35,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L05 | DONE | 07/11/2026 | 07/11/2026 | [Bài làm và review ERD, SQL, tồn kho](docs/sessions/L05-erd-sql-ton-kho.md); mức hỗ trợ và kết quả SQL đã ghi |
 | L06 | DONE | 07/11/2026 | 08/11/2026 | [Bài làm và review UI/API contract](docs/sessions/L06-ui-api-contract.md); đạt đầu ra qua phác thảo bằng chữ và review mã nguồn |
 | L07 | DONE | 08/11/2026 | 13/11/2026 | [Bài làm Git và review](docs/sessions/L07-git-issue-branch-commit-review.md); đạt cơ bản và 6 phần mở rộng có hướng dẫn, đầy đủ mốc thực hành |
-| L08 | NOT_STARTED | — | — | — |
+| L08 | DONE | 14/11/2026 | 14/11/2026 | [Ghi chú L08](docs/sessions/L08-vue-chi-tiet-san-pham.md) |
 | L09 | NOT_STARTED | — | — | — |
 | L10 | NOT_STARTED | — | — | — |
 | L11 | NOT_STARTED | — | — | — |
