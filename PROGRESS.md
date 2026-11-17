@@ -1,10 +1,11 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 15/11/2026 (Asia/Bangkok).
+Cập nhật: 17/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Đã hoàn thành [L09 — Đọc Java từ controller tới database](docs/sessions/L09-java-controller-database.md). Bàn giao session chính chọn bài tiếp theo.
+- Đã hoàn thành [L10 — Thay đổi đầu tiên và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) ngày 17/11. Bàn giao session chính chọn bài tiếp theo.
+- Đã hoàn thành [L09 — Đọc Java từ controller tới database](docs/sessions/L09-java-controller-database.md) ngày 15/11.
 - Bài trước: [L07 — Git cơ bản và mở rộng](docs/sessions/L07-git-issue-branch-commit-review.md), DONE ngày 13/11/2026. Đạt phần cơ bản và cả sáu phần mở rộng qua thực hành có hướng dẫn; mức hỗ trợ và các nhầm lẫn đã sửa lưu trong ghi chú.
 - Bằng chứng L07 (13/11): rebase 18cc4b1 → ab0e98a trên nền fc67f50; cherry-pick tạo 77ae0ce, không mang theo guideline.txt; đọc reflog và khôi phục nhánh codex/l07-recovered-review tại 18cc4b1, nội dung đúng, working tree sạch.
 - Đã hoàn thành [L08 — Đọc Vue theo luồng chi tiết sản phẩm](docs/sessions/L08-vue-chi-tiet-san-pham.md). Review đạt ngày 14/11 qua đọc code và dự đoán hành vi. Bàn giao session chính chọn L09. Khi mở bài, working tree sạch ở `36559af` trên nhánh `codex/l07-git-practice`.
@@ -38,7 +39,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L07 | DONE | 08/11/2026 | 13/11/2026 | [Bài làm Git và review](docs/sessions/L07-git-issue-branch-commit-review.md); đạt cơ bản và 6 phần mở rộng có hướng dẫn, đầy đủ mốc thực hành |
 | L08 | DONE | 14/11/2026 | 14/11/2026 | [Ghi chú L08](docs/sessions/L08-vue-chi-tiet-san-pham.md) |
 | L09 | DONE | 15/11/2026 | 15/11/2026 | [Ghi chú L09](docs/sessions/L09-java-controller-database.md) |
-| L10 | NOT_STARTED | — | — | — |
+| L10 | DONE | 16/11/2026 | 17/11/2026 | [Nhãn tồn kho và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) |
 | L11 | NOT_STARTED | — | — | — |
 | L12 | NOT_STARTED | — | — | — |
 | L13 | NOT_STARTED | — | — | — |
@@ -81,6 +82,11 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 17/11/2026 — Review đạt L10
+
+- Người học thêm điều kiện theo SKU đang chọn và kiểm tra chuyển qua bốn mốc trên cùng component. Sau gợi ý, giải thích đúng nhãn ẩn khi đổi sang SKU còn 6 chiếc. Mức hỗ trợ và bài làm ghi trong phiếu L10.
+- Trợ giảng đã chạy Vitest đạt 5/5 cùng type-check và build. Người học thử thêm Brown vào giỏ và báo số lượng của phiên bản đó tăng từ 1 lên 2. Thay đổi L10 đang ở working tree trên nhánh `main`.
 
 ### 15/11/2026 — Review đạt L09
 

@@ -91,6 +91,7 @@ async function add() {
               : "Tạm hết hàng"
           }}
           · SKU {{ selected?.code }}
+          <span v-if="selected && selected.available > 0 && selected.available < 4">Sắp hết hàng</span>
         </p>
         <form class="row" @submit.prevent="add">
           <label
