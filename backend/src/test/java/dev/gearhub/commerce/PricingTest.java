@@ -27,6 +27,11 @@ class PricingTest {
     assertEquals(50000, Pricing.discount(50000, "FIXED", 100000));
   }
 
+   @Test
+  void discountLessThanSubtotal() {
+    assertEquals(100000, Pricing.discount(1000000, "FIXED", 100000));
+  }
+
   @Test
   void rejectsInvalidMoney() {
     assertThrows(Problem.class, () -> Pricing.discount(-1, "FIXED", 100));

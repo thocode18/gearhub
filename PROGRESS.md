@@ -1,10 +1,11 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 17/11/2026 (Asia/Bangkok).
+Cập nhật: 18/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Đã hoàn thành [L10 — Thay đổi đầu tiên và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) ngày 17/11. Bàn giao session chính chọn bài tiếp theo.
+- Đã hoàn thành [L11 — Unit test Java và cách đọc coverage](docs/sessions/L11-java-unit-test-coverage.md) ngày 18/11. Người học tự thêm test `FIXED`, chạy `PricingTest` đạt 7/7 và xác định đúng nhánh còn thiếu khi bỏ ca `value < 0`. Bàn giao session chính chọn bài tiếp theo.
+- Đã hoàn thành [L10 — Thay đổi đầu tiên và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) ngày 17/11.
 - Đã hoàn thành [L09 — Đọc Java từ controller tới database](docs/sessions/L09-java-controller-database.md) ngày 15/11.
 - Bài trước: [L07 — Git cơ bản và mở rộng](docs/sessions/L07-git-issue-branch-commit-review.md), DONE ngày 13/11/2026. Đạt phần cơ bản và cả sáu phần mở rộng qua thực hành có hướng dẫn; mức hỗ trợ và các nhầm lẫn đã sửa lưu trong ghi chú.
 - Bằng chứng L07 (13/11): rebase 18cc4b1 → ab0e98a trên nền fc67f50; cherry-pick tạo 77ae0ce, không mang theo guideline.txt; đọc reflog và khôi phục nhánh codex/l07-recovered-review tại 18cc4b1, nội dung đúng, working tree sạch.
@@ -40,7 +41,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L08 | DONE | 14/11/2026 | 14/11/2026 | [Ghi chú L08](docs/sessions/L08-vue-chi-tiet-san-pham.md) |
 | L09 | DONE | 15/11/2026 | 15/11/2026 | [Ghi chú L09](docs/sessions/L09-java-controller-database.md) |
 | L10 | DONE | 16/11/2026 | 17/11/2026 | [Nhãn tồn kho và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) |
-| L11 | NOT_STARTED | — | — | — |
+| L11 | DONE | 18/11/2026 | 18/11/2026 | [Ghi chú L11](docs/sessions/L11-java-unit-test-coverage.md); 7/7 test, 19/19 nhánh cho `Pricing`, review đạt có hướng dẫn |
 | L12 | NOT_STARTED | — | — | — |
 | L13 | NOT_STARTED | — | — | — |
 | L14 | NOT_STARTED | — | — | — |
@@ -82,6 +83,17 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 18/11/2026 — Review đạt L11
+
+- Người học bổ sung `discountLessThanSubtotal` và tự chạy lại `PricingTest`. Báo cáo Surefire xác nhận 7 test đạt; JaCoCo ghi 19/19 nhánh cho `Pricing` cả trước và sau khi thêm test.
+- Sau khi tách câu hỏi thành từng bước, người học giải thích khi nào Java xét vế phải của `||` và xác định sẽ thiếu kết quả `true` của `value < 0` nếu bỏ ca giá trị âm. Ghi chú lưu mức hỗ trợ và phạm vi kiểm chứng.
+- Bài làm và ghi chú L11 ở working tree trên `main`, HEAD `5bc240f`. Bàn giao session chính chọn bài tiếp theo.
+
+### 18/11/2026 — Bắt đầu L11
+
+- Quan sát local lúc mở bài: working tree sạch trên `main` tại `5bc240f` (`L10 nhan ton kho component test`). Bản ghi ngày 17/11 mô tả trạng thái tại buổi L10.
+- Đã đọc `PricingTest`, `Pricing` và cấu hình JaCoCo. Bài đầu tiên là tự diễn giải phép tính và kỳ vọng trong `percentageRoundsDown`.
 
 ### 17/11/2026 — Review đạt L10
 
