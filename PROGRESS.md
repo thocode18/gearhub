@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 18/11/2026 (Asia/Bangkok).
+Cập nhật: 19/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L12 — Đăng ký, xác minh email và reset mật khẩu](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md) ngày 19/11. Người học đã demo qua Mailpit, giải thích vì sao liên kết đã dùng bị từ chối, thử đăng nhập bằng mật khẩu cũ/mới và phân biệt hai loại token cùng cách kiểm tra hash. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L11 — Unit test Java và cách đọc coverage](docs/sessions/L11-java-unit-test-coverage.md) ngày 18/11. Người học tự thêm test `FIXED`, chạy `PricingTest` đạt 7/7 và xác định đúng nhánh còn thiếu khi bỏ ca `value < 0`. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L10 — Thay đổi đầu tiên và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) ngày 17/11.
 - Đã hoàn thành [L09 — Đọc Java từ controller tới database](docs/sessions/L09-java-controller-database.md) ngày 15/11.
@@ -42,7 +43,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L09 | DONE | 15/11/2026 | 15/11/2026 | [Ghi chú L09](docs/sessions/L09-java-controller-database.md) |
 | L10 | DONE | 16/11/2026 | 17/11/2026 | [Nhãn tồn kho và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) |
 | L11 | DONE | 18/11/2026 | 18/11/2026 | [Ghi chú L11](docs/sessions/L11-java-unit-test-coverage.md); 7/7 test, 19/19 nhánh cho `Pricing`, review đạt có hướng dẫn |
-| L12 | NOT_STARTED | — | — | — |
+| L12 | DONE | 19/11/2026 | 19/11/2026 | [Ghi chú L12](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md); demo Mailpit, thử liên kết đã dùng và đặt lại mật khẩu, review token/hash có hướng dẫn |
 | L13 | NOT_STARTED | — | — | — |
 | L14 | NOT_STARTED | — | — | — |
 | L15 | NOT_STARTED | — | — | — |
@@ -83,6 +84,21 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 19/11/2026 — Review đạt L12
+
+- Sau khi đọc code theo gợi ý, người học xác định đúng mục đích và thời hạn của `VERIFY` và `RESET`, trường `verified` được cập nhật khi xác minh, cùng hai giá trị GearHub dùng để kiểm tra mật khẩu khi đăng nhập.
+- Trợ giảng làm rõ tên cột `password_hash` và việc `consume()` dò dòng theo `hash`, `purpose` và thời hạn rồi xóa dòng và lấy `account_id`. Đủ tiêu chí theo PLAN qua demo local người học báo và review có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.
+
+### 19/11/2026 — Thực hành Mailpit và đổi mật khẩu trong L12
+
+- Người học báo đã đăng ký, xác minh email qua Mailpit, thấy lỗi khi dùng lại liên kết và giải thích mã cũ bị xóa sau lần xác minh thành công. Đã yêu cầu đặt lại mật khẩu, dùng thư Mailpit để đổi, thử đăng nhập với mật khẩu cũ bị từ chối và mật khẩu mới thành công.
+- Đã đối chiếu hành vi với code. Tiếp tục bài giải thích `VERIFY`, `RESET` và cách GearHub lưu, kiểm tra hash.
+
+### 19/11/2026 — Bắt đầu L12
+
+- Quan sát local lúc mở bài: working tree sạch trên `main` tại `8a6ce2d`, commit đã chứa bài làm và ghi chú L11 nhắc trong bàn giao ngày 18/11.
+- Bước đầu là người học tự mở GearHub và Mailpit local, đăng ký tài khoản thử nghiệm và mô tả kết quả trước khi bấm liên kết xác minh. Chưa có kết quả thực hành L12.
 
 ### 18/11/2026 — Review đạt L11
 
