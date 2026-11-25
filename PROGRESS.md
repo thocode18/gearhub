@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 19/11/2026 (Asia/Bangkok).
+Cập nhật: 25/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L13 — JWT, refresh rotation và thu hồi phiên](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md) ngày 25/11. Người học theo dõi token và cookie trong Network, kiểm chứng đăng xuất và thu hồi từng phiên trên GearHub local, rồi giải thích JWT, phiên và refresh reuse qua review có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L12 — Đăng ký, xác minh email và reset mật khẩu](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md) ngày 19/11. Người học đã demo qua Mailpit, giải thích vì sao liên kết đã dùng bị từ chối, thử đăng nhập bằng mật khẩu cũ/mới và phân biệt hai loại token cùng cách kiểm tra hash. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L11 — Unit test Java và cách đọc coverage](docs/sessions/L11-java-unit-test-coverage.md) ngày 18/11. Người học tự thêm test `FIXED`, chạy `PricingTest` đạt 7/7 và xác định đúng nhánh còn thiếu khi bỏ ca `value < 0`. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L10 — Thay đổi đầu tiên và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) ngày 17/11.
@@ -44,7 +45,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L10 | DONE | 16/11/2026 | 17/11/2026 | [Nhãn tồn kho và component test](docs/sessions/L10-nhan-ton-kho-component-test.md) |
 | L11 | DONE | 18/11/2026 | 18/11/2026 | [Ghi chú L11](docs/sessions/L11-java-unit-test-coverage.md); 7/7 test, 19/19 nhánh cho `Pricing`, review đạt có hướng dẫn |
 | L12 | DONE | 19/11/2026 | 19/11/2026 | [Ghi chú L12](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md); demo Mailpit, thử liên kết đã dùng và đặt lại mật khẩu, review token/hash có hướng dẫn |
-| L13 | NOT_STARTED | — | — | — |
+| L13 | DONE | 22/11/2026 | 25/11/2026 | [Ghi chú L13](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md), thực hành Network và thu hồi phiên, review test hồi quy có sẵn |
 | L14 | NOT_STARTED | — | — | — |
 | L15 | NOT_STARTED | — | — | — |
 | L16 | NOT_STARTED | — | — | — |
@@ -84,6 +85,17 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 25/11/2026 — Review đạt L13
+
+- Người học tìm thấy `accessToken` và `gh_refresh`, quan sát `refresh` trả `200`, rồi kiểm chứng đăng xuất và thu hồi phiên ẩn danh mà phiên thường vẫn hoạt động.
+- Sau hướng dẫn, người học xác định API lấy đơn dùng `accessToken`, dự đoán đúng JWT bị từ chối khi phiên đã thu hồi và giải thích vì sao refresh token mới mất hiệu lực khi phiên bị thu hồi. Báo cáo Failsafe có sẵn ghi nhận `refreshReuseRevokesWholeSession` và `revokedJwtAndMissingCsrfAreRejected` đạt. Chưa chạy lại integration test.
+- Chuyển L13 sang `DONE` theo PLAN. Bàn giao session chính chọn bài tiếp theo.
+
+### 25/11/2026 — Tiếp tục L13
+
+- Bài mở ngày 22/11 trong chat khi workspace chỉ đọc. Ngày 25/11 đã xác nhận commit L12 `ba921f9` và lưu ghi chú cùng điểm tiếp tục L13.
+- Trạng thái `IN_PROGRESS`. Chờ người học quan sát phản hồi đăng nhập của tài khoản thử nghiệm trong Network.
 
 ### 19/11/2026 — Review đạt L12
 
