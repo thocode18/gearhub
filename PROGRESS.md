@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 25/11/2026 (Asia/Bangkok).
+Cập nhật: 27/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L14 — Phân quyền và quyền sở hữu dữ liệu](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md) ngày 27/11. Người học giải thích đúng `404` khi khách khác xem đơn và `403` khi khách gọi API nhân viên. Ca hồi quy do người học mở rộng đã đạt trên database test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L13 — JWT, refresh rotation và thu hồi phiên](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md) ngày 25/11. Người học theo dõi token và cookie trong Network, kiểm chứng đăng xuất và thu hồi từng phiên trên GearHub local, rồi giải thích JWT, phiên và refresh reuse qua review có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L12 — Đăng ký, xác minh email và reset mật khẩu](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md) ngày 19/11. Người học đã demo qua Mailpit, giải thích vì sao liên kết đã dùng bị từ chối, thử đăng nhập bằng mật khẩu cũ/mới và phân biệt hai loại token cùng cách kiểm tra hash. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L11 — Unit test Java và cách đọc coverage](docs/sessions/L11-java-unit-test-coverage.md) ngày 18/11. Người học tự thêm test `FIXED`, chạy `PricingTest` đạt 7/7 và xác định đúng nhánh còn thiếu khi bỏ ca `value < 0`. Bàn giao session chính chọn bài tiếp theo.
@@ -46,7 +47,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L11 | DONE | 18/11/2026 | 18/11/2026 | [Ghi chú L11](docs/sessions/L11-java-unit-test-coverage.md); 7/7 test, 19/19 nhánh cho `Pricing`, review đạt có hướng dẫn |
 | L12 | DONE | 19/11/2026 | 19/11/2026 | [Ghi chú L12](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md); demo Mailpit, thử liên kết đã dùng và đặt lại mật khẩu, review token/hash có hướng dẫn |
 | L13 | DONE | 22/11/2026 | 25/11/2026 | [Ghi chú L13](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md), thực hành Network và thu hồi phiên, review test hồi quy có sẵn |
-| L14 | NOT_STARTED | — | — | — |
+| L14 | DONE | 27/11/2026 | 27/11/2026 | [Ghi chú L14](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md), review đạt, 1/1 ca tích hợp đã chọn đạt trên database test riêng |
 | L15 | NOT_STARTED | — | — | — |
 | L16 | NOT_STARTED | — | — | — |
 | L17 | NOT_STARTED | — | — | — |
@@ -85,6 +86,22 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 27/11/2026 — Review đạt L14
+
+- Sau khi mở rộng kiểm thử GET, người học giải thích đúng `404` theo quyền sở hữu đơn và `403` theo vai trò. Kết hợp kết quả chạy ca hồi quy trên database test riêng, L14 đủ điều kiện `DONE` theo PLAN.
+- Bàn giao session chính chọn bài tiếp theo.
+
+### 27/11/2026 — Kiểm chứng bài làm L14
+
+- Người học dự đoán đúng quyền theo vai trò và chủ đơn, sau đó tự bổ sung hai assertion cho phản hồi GET của khách không sở hữu đơn.
+- `CommerceIT.otherCustomerCannotReadOrCancelOrder` đạt trên database PostgreSQL mới tạo dành riêng cho test. Chờ người học giải thích sự khác nhau giữa phản hồi `404` và `403`.
+
+### 27/11/2026 — Mở bài L14
+
+- Xác nhận L13 đã hoàn thành ngày 25/11. Working tree sạch khi mở bài trên `main` tại `c247236`.
+- Đọc mã xử lý xác thực, vai trò và quyền sở hữu đơn, ca kiểm thử `otherCustomerCannotReadOrCancelOrder` và hướng dẫn dùng database test riêng. Chưa chạy integration test.
+- Mở L14 với tình huống hai khách và một đơn thử nghiệm. Bước tiếp theo là review dự đoán của người học rồi nối từng trường hợp với mã nguồn.
 
 ### 25/11/2026 — Review đạt L13
 

@@ -297,7 +297,11 @@ class CommerceIT {
   void otherCustomerCannotReadOrCancelOrder() throws Exception {
     var o = order("COD");
     String other = bearer(customer());
-    assertEquals(404, http("GET", "/api/v1/orders/" + oid(o), other, null).statusCode());
+    var response = http("GET", "/api/v1/orders/" + oid(o), other, null);
+    assertEquals(404, response.statusCode()); 
+    var error = db.object(response.body());
+    assertEquals("NOT_FOUND", error.get("code"));
+    assertFalse(error.containsKey("items"));
     assertEquals(
         404, http("POST", "/api/v1/orders/" + oid(o) + "/cancel", other, null).statusCode());
     assertEquals(403, http("GET", "/api/v1/staff/orders", other, null).statusCode());
