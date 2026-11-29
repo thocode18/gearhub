@@ -4,6 +4,7 @@ Cập nhật: 29/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Từ L16 áp dụng [phương pháp học từ bài toán sản phẩm đến code](PLAN.md#từ-l16--từ-bài-toán-sản-phẩm-đến-code). Bài tiếp theo là Giỏ hàng và địa chỉ của khách. Bắt đầu bằng tình huống tồn giảm trong lúc khách chỉnh giỏ, rồi chốt cách xử lý, tự triển khai và kiểm chứng. L16 chưa bắt đầu.
 - Đã hoàn thành [L15 — Quản trị sản phẩm, SKU, ảnh và xung đột sửa](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md) ngày 29/11. Người học tạo và sửa sản phẩm hai SKU, thử ảnh lỗi, quan sát form cũ bị từ chối và giải thích đúng cách tải lại dữ liệu để áp dụng chỉnh sửa mà vẫn giữ tồn kho mới. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L14 — Phân quyền và quyền sở hữu dữ liệu](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md) ngày 27/11. Người học giải thích đúng `404` khi khách khác xem đơn và `403` khi khách gọi API nhân viên. Ca hồi quy do người học mở rộng đã đạt trên database test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L13 — JWT, refresh rotation và thu hồi phiên](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md) ngày 25/11. Người học theo dõi token và cookie trong Network, kiểm chứng đăng xuất và thu hồi từng phiên trên GearHub local, rồi giải thích JWT, phiên và refresh reuse qua review có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.

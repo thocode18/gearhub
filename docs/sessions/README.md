@@ -28,6 +28,23 @@ Nếu tôi chưa biết một khái niệm nền tảng, giải thích bằng v�
 
 Với bài khác, thay mã/tên bài, yêu cầu đọc các ghi chú tiền đề cần thiết và tạo ghi chú từ TEMPLATE nếu chưa có. Đối chiếu bảng trong PLAN thay vì tự suy đoán nội dung bài.
 
+## Mở bài từ L16 trở đi
+
+```text
+Bắt đầu bài Lxx trong D:\Project\gearhub. Đọc AGENTS.md, PLAN.md,
+PROGRESS.md và ghi chú bàn giao. Áp dụng cách học từ L16 trong PLAN.
+
+Đặt một bài toán GearHub có nhu cầu người dùng và tình huống lỗi cụ thể.
+Cho tôi tự chốt hành vi, so sánh cách xử lý và xác định phần dữ liệu,
+API, UI hoặc hạ tầng chịu trách nhiệm trước khi triển khai.
+Chia nhỏ phần thực hành để tôi tự viết code hoặc cấu hình, rồi review
+diff và giúp tôi kiểm chứng ca chính cùng ca lỗi quan trọng.
+Dùng bản mẫu làm tài liệu đối chiếu. Ghi lại quyết định, phần tôi đã làm,
+phép kiểm thực tế và điểm tiếp tục.
+```
+
+Bắt đầu bằng một quyết định nhỏ trong bài toán, rồi để người học trả lời và làm từng bước. Dùng [quy trình trong PLAN](../../PLAN.md) để chọn đầu ra phù hợp với từng chủ đề.
+
 ## Tiếp tục một bài dang dở
 
 ```text

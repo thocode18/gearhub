@@ -4,7 +4,7 @@ Quy trình mỗi bài một session nằm ở [PLAN.md](../PLAN.md), chia lộ t
 
 Nhịp tham khảo 8–12 giờ/tuần, tổng 360–480 giờ. Không cần đua tiến độ. Mỗi tuần dành khoảng 2 giờ đọc/thiết kế, 5 giờ tự code, 2 giờ test/debug, 1 giờ review/ghi chép.
 
-Đừng đọc toàn repository một lượt. Với mỗi chặng: thử hành vi trên UI → viết giả thuyết → tìm controller/service/test → sửa một biến thể nhỏ → tự giải thích nguyên nhân và đánh đổi.
+Từ L16, bắt đầu mỗi bài bằng một yêu cầu sản phẩm và các tình huống thực tế. Chốt hành vi, chọn cách thiết kế, tự triển khai một phần nhỏ và kiểm chứng. Dùng bản mẫu khi cần đối chiếu kỹ thuật hoặc kết quả. Xem quy trình chi tiết trong [PLAN.md](../PLAN.md#từ-l16--từ-bài-toán-sản-phẩm-đến-code).
 
 | Chặng | Đọc / thực hành 1–3 giờ mỗi đầu việc | Điều kiện qua |
 |---|---|---|

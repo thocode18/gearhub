@@ -14,6 +14,14 @@
 - Kiến thức người học đã thể hiện:
 - Phần cần giải thích thêm:
 
+## Từ bài toán đến giải pháp (từ L16)
+
+- Nhu cầu người dùng và hành vi mong đợi:
+- Ca thành công, ca lỗi và dữ liệu cần bảo đảm:
+- Các phương án, đánh đổi và lựa chọn của người học:
+- Quy tắc được triển khai ở đâu trong code/config, vì sao:
+- Phần người học sẽ tự làm và cách kiểm chứng:
+
 ## Kết quả học và bài làm
 
 Ghi ý chính bằng lời người học và liên kết bài làm/code/sơ đồ. Chỉ ghi kết quả đã xảy ra; không chuyển hướng dẫn dự kiến thành kết quả.

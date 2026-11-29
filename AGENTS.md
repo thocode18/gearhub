@@ -18,6 +18,13 @@ Repository: `D:\Project\gearhub`. Java/PostgreSQL + Vue 3/TypeScript. Đây là 
 - Ghi phát hiện ngoài chủ đề vào backlog; thay đổi phạm vi theo chỉ dẫn của người học.
 - Các session dùng chung file; tránh sửa đồng thời. Kiểm tra `git status`, giữ các thay đổi đang có.
 
+### Dạy từ L16 trở đi
+
+- Dùng quy trình “Từ L16 — Từ bài toán sản phẩm đến code” trong `PLAN.md`. Mở bài bằng yêu cầu và một tình huống quyết định hành vi. Dùng demo ngắn để đặt bối cảnh hoặc kiểm chứng.
+- Hướng dẫn chốt quy tắc và kết quả mong đợi trước khi chọn giải pháp. Nối từng quy tắc với code/config cụ thể, giải thích vì sao đặt ở lớp đó và so sánh các phương án khi có đánh đổi thực tế.
+- Giao phần triển khai vừa sức để người học tự code hoặc cấu hình, sau đó review diff và kiểm chứng ít nhất ca thành công và ca lỗi quan trọng khi phù hợp. Với tính năng đã có, dùng mã hiện tại làm tài liệu đối chiếu và chọn một cải tiến hoặc bài tập giới hạn.
+- Ghi quyết định kỹ thuật, phần người học đã thực hiện và bằng chứng kiểm chứng trong ghi chú. Dùng cả tiêu chí của chủ đề và bằng chứng thực hành khi review trạng thái DONE.
+
 ## Ghi chú và tiến độ
 
 - Khi bắt đầu một bài theo yêu cầu, tạo/cập nhật ghi chú từ `docs/sessions/TEMPLATE.md`, đặt trạng thái `IN_PROGRESS` và ghi điểm tiếp tục.

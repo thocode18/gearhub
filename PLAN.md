@@ -1,6 +1,6 @@
 # GearHub — Kế hoạch học theo session
 
-Phiên bản 1, lập ngày 01/11/2026 (Asia/Bangkok).
+Phiên bản 2, cập nhật ngày 29/11/2026 (Asia/Bangkok).
 
 ## Mục tiêu đã thống nhất
 
@@ -37,6 +37,18 @@ Các session dùng chung thư mục sẽ đọc cùng file đã lưu. Nếu ch�
 
 Mục tiêu ban đầu là hiểu luồng nhỏ; độ sâu và bài tập có thể điều chỉnh theo nền tảng được thể hiện trong session. Không cần học hết framework trước khi thực hành. Chỉ đọc các file liên quan đến chủ đề đang học.
 
+## Từ L16 — Từ bài toán sản phẩm đến code
+
+Mỗi bài bắt đầu bằng một yêu cầu cụ thể của GearHub. Dùng bản mẫu để quan sát nhanh hành vi đang có và đối chiếu thiết kế. Dành phần chính của bài cho quyết định kỹ thuật và thực hành. Với bài hạ tầng, áp dụng cùng cách học cho cấu hình, script, cách kiểm chứng và phục hồi.
+
+1. **Chốt hành vi.** Xác định ai cần tính năng, vì sao họ cần, điều kiện thành công và những gì hệ thống phải bảo đảm. Viết tiêu chí chấp nhận trước khi sửa code.
+2. **Phân tích tình huống thực tế.** Chọn luồng thành công và các trường hợp có thể làm sai dữ liệu hoặc gây khó cho người dùng. Với từng ca, ghi điều kiện, phản hồi mong đợi và dữ liệu phải giữ đúng. Chọn tình huống phù hợp với bài, chẳng hạn tồn kho thay đổi, request lặp, dữ liệu cũ, thiếu quyền hoặc dịch vụ gián đoạn.
+3. **Thiết kế và chọn giải pháp.** So sánh các cách xử lý có đánh đổi đáng kể. Xác định nơi chịu trách nhiệm, dữ liệu đọc/ghi, API và trạng thái UI cần thiết, rồi phác thảo điều kiện hoặc pseudocode trước khi xem lời giải đầy đủ. Với mỗi quy tắc, chỉ ra đoạn code, cấu hình hoặc ràng buộc sẽ thực thi nó.
+4. **Tự triển khai một phần nhỏ chạy được.** Chia tính năng thành các bước, chọn phần vừa sức đi qua các lớp liên quan. Người học viết trước, trợ giảng gợi ý, review diff và giải thích cơ chế như validation, constraint, transaction hoặc cache khi chúng xuất hiện trong bài.
+5. **Kiểm chứng và review.** Chạy test hoặc làm phép kiểm phù hợp cho hành vi mong muốn và ca lỗi quan trọng. Giải thích test phát hiện lỗi gì, điều gì sẽ xảy ra nếu bỏ phần bảo vệ và còn đánh đổi nào. Ghi quyết định, code/config đã làm, bằng chứng thật và bước tiếp tục.
+
+Các đầu ra theo từng bài trong bảng vẫn áp dụng cùng phương pháp này. Với bài kỹ thuật, bằng chứng phải có phần thực hành do người học thực hiện, như diff code/config hoặc phép kiểm có chủ đích, kèm lý do thiết kế và kết quả kiểm chứng. Dùng phạm vi thử nghiệm nhỏ khi tính năng đầy đủ đã có trong bản mẫu hoặc cần thêm hạ tầng.
+
 ## Danh sách bài học
 
 Thứ tự mặc định từ trên xuống; session chính có thể điều chỉnh dựa trên bằng chứng học tập và điều kiện môi trường. Đây là các chủ đề, không phải lịch cam kết mỗi bài kết thúc trong hai giờ.
@@ -58,7 +70,7 @@ Thứ tự mặc định từ trên xuống; session chính có thể điều ch
 | L13 | JWT, refresh rotation và thu hồi phiên | 4 | Theo dõi cookie/token, chứng minh logout/revoke/reuse; phân biệt phiên và JWT |
 | L14 | Phân quyền và quyền sở hữu dữ liệu | 4 | Chứng minh khách A không đọc/sửa đơn khách B; viết hoặc mở rộng test liên quan |
 | L15 | Quản trị sản phẩm, SKU, ảnh và xung đột sửa | 5 | Tạo/sửa sản phẩm nhiều SKU, thử ảnh lỗi và version cũ; review validation/UI |
-| L16 | Giỏ hàng và địa chỉ của khách | 6 | Theo dõi dữ liệu qua UI/API/DB, thử số lượng sai và địa chỉ không thuộc khách |
+| L16 | Giỏ hàng và địa chỉ của khách | 6 | Thiết kế và tự làm một cải tiến giỏ hàng qua Vue/API/DB, kiểm chứng số lượng sai hoặc tồn thay đổi, giải thích cách ràng buộc địa chỉ với tài khoản |
 | L17 | Tính tiền, coupon và snapshot giá | 6 | Tự tính tổng một đơn, thử coupon không hợp lệ và giá giả mạo; có test nghiệp vụ |
 | L18 | Checkout, transaction và cạnh tranh tồn kho | 6 | Đọc/giải thích test hai người mua chiếc cuối; vẽ thứ tự khóa và rollback |
 | L19 | Idempotency khi đặt hàng | 6 | Gửi lại cùng key, đổi payload cùng key; giải thích tại sao chỉ một đơn được tạo |
@@ -77,6 +89,14 @@ Thứ tự mặc định từ trên xuống; session chính có thể điều ch
 | L32 | E2E, tải nhỏ và demo tổng kết | 11 | Chạy hành trình lỗi quan trọng, đo tải có giới hạn và tự demo theo tiêu chí tốt nghiệp |
 
 L01–L02 ưu tiên hiểu sản phẩm. Khi cần để tiếp tục bài hiện tại, có thể mở bài môi trường sớm hơn. Các bài provider/hạ tầng chỉ hoàn thành sau khi thử thật; có code/config mẫu không thay thế bằng chứng.
+
+## Bài mở đầu theo cách mới — L16
+
+Bài toán đề xuất: khách mở giỏ khi SKU còn 5 chiếc. Trước khi khách lưu số lượng 5, tồn có thể mua giảm còn 2. Khách cần biết chuyện gì xảy ra và phải làm gì để tiếp tục đặt hàng.
+
+- Chốt yêu cầu: lưu số lượng mong muốn và cảnh báo, hoặc từ chối lưu nếu vượt lượng có thể mua tại lúc kiểm tra. So sánh ảnh hưởng tới trải nghiệm khi tồn thay đổi và cách UI giữ/khôi phục số lượng đã lưu. Chốt phạm vi trước khi viết code.
+- Đọc bản mẫu ở `CartView.vue`, `CartController`, các bảng `cart_items`/`addresses` và nhánh checkout trong `OrderService`. Bản mẫu hiện có giới hạn số lượng 1–99 và kiểm tra SKU đang bán khi cập nhật giỏ, UI cảnh báo khi số lượng vượt tồn, còn checkout kiểm tra lại tồn trước khi giữ hàng. Dựa vào các điểm đó để phác thảo request, response, dữ liệu phải giữ đúng và trạng thái UI.
+- Tự làm một thay đổi theo phương án đã chọn. Kiểm tra ca lưu số lượng hợp lệ và ca tồn giảm. Giải thích và đối chiếu nơi server kiểm tra địa chỉ được chọn thuộc tài khoản hiện tại. Khi review, giải thích vì sao checkout vẫn cần kiểm tra tồn sau một lần cập nhật giỏ thành công.
 
 ## L07 — Phạm vi mở rộng trước L08
 
@@ -107,6 +127,7 @@ Kết thúc buổi mà còn câu hỏi/bài tập thì giữ `IN_PROGRESS`; bài
 
 ## Lịch sử quyết định
 
+- 29/11/2026 — Theo phản hồi của người học sau L15, từ L16 học theo bài toán sản phẩm, tình huống thực tế, thiết kế, tự triển khai và kiểm chứng. Mỗi bài vẫn có một session riêng.
 - 08/11/2026: Theo yêu cầu người học, mở rộng L07 với sửa sai, lịch sử/so sánh nhánh, merge/conflict, remote, PR/review, rebase/cherry-pick/reflog trước L08. Giữ kết quả cơ bản đã đạt; L07 trở lại IN_PROGRESS do tăng phạm vi.
 - 01/11/2026: Người học đề xuất session chính điều phối; mỗi bài một session riêng; cuối bài lưu ghi chú và cập nhật tiến độ. Chuẩn hóa các file để hỗ trợ quy trình đó.
 - Các mã L01–L32 là cách chia nhỏ lộ trình hiện có; có thể điều chỉnh ở session chính khi biết rõ nền tảng và kết quả thực hành.
