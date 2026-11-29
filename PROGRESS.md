@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 27/11/2026 (Asia/Bangkok).
+Cập nhật: 29/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L15 — Quản trị sản phẩm, SKU, ảnh và xung đột sửa](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md) ngày 29/11. Người học tạo và sửa sản phẩm hai SKU, thử ảnh lỗi, quan sát form cũ bị từ chối và giải thích đúng cách tải lại dữ liệu để áp dụng chỉnh sửa mà vẫn giữ tồn kho mới. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L14 — Phân quyền và quyền sở hữu dữ liệu](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md) ngày 27/11. Người học giải thích đúng `404` khi khách khác xem đơn và `403` khi khách gọi API nhân viên. Ca hồi quy do người học mở rộng đã đạt trên database test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L13 — JWT, refresh rotation và thu hồi phiên](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md) ngày 25/11. Người học theo dõi token và cookie trong Network, kiểm chứng đăng xuất và thu hồi từng phiên trên GearHub local, rồi giải thích JWT, phiên và refresh reuse qua review có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L12 — Đăng ký, xác minh email và reset mật khẩu](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md) ngày 19/11. Người học đã demo qua Mailpit, giải thích vì sao liên kết đã dùng bị từ chối, thử đăng nhập bằng mật khẩu cũ/mới và phân biệt hai loại token cùng cách kiểm tra hash. Bàn giao session chính chọn bài tiếp theo.
@@ -48,7 +49,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L12 | DONE | 19/11/2026 | 19/11/2026 | [Ghi chú L12](docs/sessions/L12-dang-ky-xac-minh-email-reset-mat-khau.md); demo Mailpit, thử liên kết đã dùng và đặt lại mật khẩu, review token/hash có hướng dẫn |
 | L13 | DONE | 22/11/2026 | 25/11/2026 | [Ghi chú L13](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md), thực hành Network và thu hồi phiên, review test hồi quy có sẵn |
 | L14 | DONE | 27/11/2026 | 27/11/2026 | [Ghi chú L14](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md), review đạt, 1/1 ca tích hợp đã chọn đạt trên database test riêng |
-| L15 | NOT_STARTED | — | — | — |
+| L15 | DONE | 29/11/2026 | 29/11/2026 | [Thực hành và review L15](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md), kiểm chứng chỉ đọc trạng thái sau xung đột |
 | L16 | NOT_STARTED | — | — | — |
 | L17 | NOT_STARTED | — | — | — |
 | L18 | NOT_STARTED | — | — | — |
@@ -86,6 +87,21 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 29/11/2026 — Review đạt L15
+
+- Người học giải thích đúng rằng form cũ có thể ghi tồn `Green` từ 26 về 25 nếu bỏ kiểm tra `version`. Người học chọn tải lại trang trước khi lưu giá `Red` để giữ dữ liệu mới. Trợ giảng làm rõ cần mở lại form và áp dụng lại thay đổi giá trên dữ liệu vừa tải.
+- L15 đạt các đầu ra theo PLAN qua thực hành trên UI, kiểm tra trạng thái chỉ đọc và review mã nguồn có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.
+
+### 29/11/2026 — Hoàn thành thực hành L15, chờ review cuối
+
+- Người học báo tệp ảnh lỗi bị từ chối và tab B hiện cảnh báo sản phẩm đã thay đổi. Đọc PostgreSQL local xác nhận tồn `Green` là 26, giá `Red` là 100.000 ₫ và `version` là 2.
+- Đối chiếu validation và cách UI hiển thị thông báo với mã nguồn. Trạng thái `NEEDS_REVIEW`, chờ người học giải thích rủi ro ghi đè từ form cũ và cách lưu lại trên dữ liệu mới.
+
+### 29/11/2026 — Mở bài L15
+
+- Working tree sạch trên `main` tại `74d99ab` khi mở bài. Đọc bàn giao L14 và đối chiếu hướng dẫn chạy local, điều kiện truy cập `/admin` và luồng lưu sản phẩm trong mã nguồn.
+- Mở ghi chú L15 và chuyển sang `IN_PROGRESS`. Chờ người học tự kiểm tra `/admin`. Chưa kiểm chứng hành vi trên ứng dụng đang chạy.
 
 ### 27/11/2026 — Review đạt L14
 
