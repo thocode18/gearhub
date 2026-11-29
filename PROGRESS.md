@@ -4,7 +4,7 @@ Cập nhật: 29/11/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Từ L16 áp dụng [phương pháp học từ bài toán sản phẩm đến code](PLAN.md#từ-l16--từ-bài-toán-sản-phẩm-đến-code). Bài tiếp theo là Giỏ hàng và địa chỉ của khách. Bắt đầu bằng tình huống tồn giảm trong lúc khách chỉnh giỏ, rồi chốt cách xử lý, tự triển khai và kiểm chứng. L16 chưa bắt đầu.
+- Đã hoàn thành [L16 — Giỏ hàng và địa chỉ của khách](docs/sessions/L16-gio-hang-dia-chi.md) ngày 29/11. Người học tự sửa cảnh báo thiếu tồn, đạt 4/4 ca component với API giả lập, giải thích cần kiểm tra lại tồn khi checkout và dự đoán đúng địa chỉ khác tài khoản bị từ chối. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L15 — Quản trị sản phẩm, SKU, ảnh và xung đột sửa](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md) ngày 29/11. Người học tạo và sửa sản phẩm hai SKU, thử ảnh lỗi, quan sát form cũ bị từ chối và giải thích đúng cách tải lại dữ liệu để áp dụng chỉnh sửa mà vẫn giữ tồn kho mới. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L14 — Phân quyền và quyền sở hữu dữ liệu](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md) ngày 27/11. Người học giải thích đúng `404` khi khách khác xem đơn và `403` khi khách gọi API nhân viên. Ca hồi quy do người học mở rộng đã đạt trên database test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L13 — JWT, refresh rotation và thu hồi phiên](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md) ngày 25/11. Người học theo dõi token và cookie trong Network, kiểm chứng đăng xuất và thu hồi từng phiên trên GearHub local, rồi giải thích JWT, phiên và refresh reuse qua review có hướng dẫn. Bàn giao session chính chọn bài tiếp theo.
@@ -51,7 +51,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L13 | DONE | 22/11/2026 | 25/11/2026 | [Ghi chú L13](docs/sessions/L13-jwt-refresh-thu-hoi-phien.md), thực hành Network và thu hồi phiên, review test hồi quy có sẵn |
 | L14 | DONE | 27/11/2026 | 27/11/2026 | [Ghi chú L14](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md), review đạt, 1/1 ca tích hợp đã chọn đạt trên database test riêng |
 | L15 | DONE | 29/11/2026 | 29/11/2026 | [Thực hành và review L15](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md), kiểm chứng chỉ đọc trạng thái sau xung đột |
-| L16 | NOT_STARTED | — | — | — |
+| L16 | DONE | 29/11/2026 | 29/11/2026 | [Thực hành và review L16](docs/sessions/L16-gio-hang-dia-chi.md), 4/4 ca component với API giả lập |
 | L17 | NOT_STARTED | — | — | — |
 | L18 | NOT_STARTED | — | — | — |
 | L19 | NOT_STARTED | — | — | — |
@@ -88,6 +88,16 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 29/11/2026 — Review đạt L16
+
+- Người học chọn lưu số lượng mong muốn và tự sửa cảnh báo để hiển thị số có thể mua. Kiểm tra kiểu, 5 test frontend sẵn có và 4 ca component với API giả lập đều đạt trên bản sửa cuối.
+- Người học giải thích backend cần kiểm tra lại `available` ở checkout và dự đoán đúng địa chỉ của tài khoản khác không khớp truy vấn nên checkout dừng. Đối chiếu mã nguồn xác nhận phản hồi `404 NOT_FOUND` cho ca địa chỉ này. L16 đạt tiêu chí theo PLAN và bàn giao session chính.
+
+### 29/11/2026 — Mở bài L16
+
+- Working tree sạch trên `main` tại `022a24d` khi mở bài. Đọc phiếu L16 và phần bàn giao L15.
+- Mở ghi chú L16 và chuyển sang `IN_PROGRESS`. Giao quyết định về số lượng lưu trong giỏ khi tồn giảm từ 5 xuống 2.
 
 ### 29/11/2026 — Review đạt L15
 

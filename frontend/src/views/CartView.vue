@@ -125,10 +125,16 @@ onMounted(load);
               {{ item.label }} · {{ money(item.price) }}
             </p>
             <p
-              v-if="!item.active || item.available < item.quantity"
+              v-if="!item.active"
               class="error-text"
             >
               Sản phẩm không còn đủ số lượng.
+            </p>
+            <p
+              v-else-if="item.available < item.quantity"
+              class="error-text"
+            >
+              Hiện chỉ có thể mua {{item.available}} chiếc. Hãy giảm số lượng để tiếp tục.
             </p>
           </div>
           <label
