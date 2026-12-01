@@ -684,6 +684,26 @@ class CommerceIT {
   }
 
   @Test
+  void belowMinimumDoesNotUseCoupon() {
+    String code = UUID.randomUUID().toString().toUpperCase(Locale.ROOT);
+    long price = Db.number(db.one("select price from skus where id=?", SKU), "price");
+    db.exec(
+        "insert into coupons(code,kind,value,minimum,max_uses,expires_at) "
+            + "values(?,'FIXED',10000,?,1,now()+interval '1 hour')",
+        code,
+        price + 1);
+    var input =
+        new OrderService.Checkout(address, "COD", code, List.of(new OrderService.Line(SKU, 1)));
+
+    // TODO 1: Dùng assertThrows để kiểm tra checkout với input này báo lỗi Problem.
+    assertThrows(Problem.class, () -> orders.checkout(user, UUID.randomUUID().toString(), input));
+
+    long used = Db.number(db.one("select used from coupons where code=?", code), "used");
+    // TODO 2: Thay dòng fail bên dưới bằng assertEquals để kiểm tra số lượt đã dùng.
+    assertEquals(0, used);
+  }
+
+  @Test
   void couponMinimumAndLastUseAreEnforced() {
     db.exec(
         "insert into coupons(code,kind,value,minimum,max_uses,expires_at) values('ONEUSE','FIXED',100000,1000000,1,now()+interval '1 hour') on conflict(code) do update set used=0,max_uses=1");

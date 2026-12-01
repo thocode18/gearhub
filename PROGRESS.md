@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 29/11/2026 (Asia/Bangkok).
+Cập nhật: 01/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L17 — Tính tiền, coupon và snapshot giá](docs/sessions/L17-tinh-tien-coupon-snapshot-gia.md) ngày 01/12. Người học chọn đúng nguồn giá theo chính sách giữ giá, tự tính tổng và viết hai assertion cho ca coupon dưới ngưỡng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L16 — Giỏ hàng và địa chỉ của khách](docs/sessions/L16-gio-hang-dia-chi.md) ngày 29/11. Người học tự sửa cảnh báo thiếu tồn, đạt 4/4 ca component với API giả lập, giải thích cần kiểm tra lại tồn khi checkout và dự đoán đúng địa chỉ khác tài khoản bị từ chối. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L15 — Quản trị sản phẩm, SKU, ảnh và xung đột sửa](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md) ngày 29/11. Người học tạo và sửa sản phẩm hai SKU, thử ảnh lỗi, quan sát form cũ bị từ chối và giải thích đúng cách tải lại dữ liệu để áp dụng chỉnh sửa mà vẫn giữ tồn kho mới. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L14 — Phân quyền và quyền sở hữu dữ liệu](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md) ngày 27/11. Người học giải thích đúng `404` khi khách khác xem đơn và `403` khi khách gọi API nhân viên. Ca hồi quy do người học mở rộng đã đạt trên database test riêng. Bàn giao session chính chọn bài tiếp theo.
@@ -52,7 +53,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L14 | DONE | 27/11/2026 | 27/11/2026 | [Ghi chú L14](docs/sessions/L14-phan-quyen-quyen-so-huu-du-lieu.md), review đạt, 1/1 ca tích hợp đã chọn đạt trên database test riêng |
 | L15 | DONE | 29/11/2026 | 29/11/2026 | [Thực hành và review L15](docs/sessions/L15-quan-tri-san-pham-sku-anh-xung-dot.md), kiểm chứng chỉ đọc trạng thái sau xung đột |
 | L16 | DONE | 29/11/2026 | 29/11/2026 | [Thực hành và review L16](docs/sessions/L16-gio-hang-dia-chi.md), 4/4 ca component với API giả lập |
-| L17 | NOT_STARTED | — | — | — |
+| L17 | DONE | 30/11/2026 | 01/12/2026 | [Thực hành và review L17](docs/sessions/L17-tinh-tien-coupon-snapshot-gia.md), 3/3 ca CommerceIT được chọn và 7/7 PricingTest đạt |
 | L18 | NOT_STARTED | — | — | — |
 | L19 | NOT_STARTED | — | — | — |
 | L20 | NOT_STARTED | — | — | — |
@@ -77,6 +78,8 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 
 ## Backlog ngoài bài đang học
 
+- Đã đóng phát hiện L17 về chữ `Sẻ` trước chuỗi truy vấn SKU. Khi chốt bài, diff của OrderService.java đã rỗng.
+
 - L05 → môi trường terminal: nhãn tiếng Việt trong output psql bị lỗi hiển thị; chưa kiểm tra encoding/client hoặc dữ liệu gốc, chưa sửa. Không kết luận dữ liệu lưu bị hỏng.
 
 - L01 → L06/L16: L06 đã chọn toast sau thêm giỏ và số trên giỏ đếm SKU khác nhau; chưa triển khai hoặc kiểm chứng UI hiện tại. Chi tiết cùng các đề xuất ảnh slide, so sánh/đánh giá và checkout ở ghi chú L06; API chi tiết hiện có một image_url, cần bổ sung dữ liệu nếu triển khai slide nhiều ảnh.
@@ -88,6 +91,16 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 01/12/2026 — Review đạt L17
+
+- Người học áp dụng đúng quy tắc tiền hàng tối thiểu, giữ lượt coupon khi checkout bị từ chối và làm tròn tiền giảm theo VND. Ở câu cuối, người học chọn đơn giá 500.000 ₫ từ giỏ hàng trong tình huống server đã lưu giá cam kết.
+- Test do người học điền hai assertion và hai ca phòng thủ sẵn có đều đạt trên PostgreSQL test riêng trong lần chạy ngày 01/12. Đã cập nhật L17 thành `DONE`.
+
+### 30/11/2026 — Mở bài L17
+
+- Xác nhận L16 đã `DONE`. Working tree sạch trên `main` tại `69bc875` trước khi cập nhật tài liệu.
+- Chuyển L17 sang `IN_PROGRESS`. Chờ người học chọn giá áp dụng và thời điểm báo khách khi giá danh mục đổi trước lúc đặt đơn.
 
 ### 29/11/2026 — Review đạt L16
 
