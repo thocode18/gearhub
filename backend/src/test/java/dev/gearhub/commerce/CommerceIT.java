@@ -174,6 +174,10 @@ class CommerceIT {
       start.countDown();
       assertNotEquals(a.get(15, TimeUnit.SECONDS), b.get(15, TimeUnit.SECONDS));
       assertEquals(1, reserved());
+      long orderCount = Db.number(
+      db.one("select count(*) as total from orders where account_id in (?, ?)", user, second),
+      "total");
+      assertEquals(1, orderCount);
     }
   }
 
