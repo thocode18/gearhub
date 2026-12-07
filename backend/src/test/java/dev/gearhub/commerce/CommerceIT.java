@@ -189,7 +189,10 @@ class CommerceIT {
     var b = orders.checkout(user, key, input);
     assertEquals(a.get("id"), b.get("id"));
     assertEquals(1, reserved());
-    assertThrows(Problem.class, () -> orders.checkout(user, key, checkout(address, "MOCK")));
+    var problem = assertThrows(Problem.class, () -> orders.checkout(user, key, checkout(address, "MOCK")));
+    assertEquals(409, problem.status);
+    assertEquals("KEY_REUSED", problem.code);
+    assertEquals(1, reserved());
   }
 
   @Test

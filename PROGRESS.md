@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 04/12/2026 (Asia/Bangkok).
+Cập nhật: 07/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L19 — Idempotency khi đặt hàng](docs/sessions/L19-idempotency-khi-dat-hang.md) ngày 07/12. Người học bổ sung phép kiểm `409 KEY_REUSED` và lượng giữ tồn sau lượt bị từ chối. Test lượt gửi lại đạt trên PostgreSQL test riêng, ca đồng thời được review qua mã nguồn.
 - Đã hoàn thành [L18 — Checkout, transaction và cạnh tranh tồn kho](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md) ngày 04/12. Hai sơ đồ khóa, commit và rollback đã được review. Test hai khách mua chiếc cuối đạt trên PostgreSQL test riêng ngày 03/12.
 - Đã hoàn thành [L17 — Tính tiền, coupon và snapshot giá](docs/sessions/L17-tinh-tien-coupon-snapshot-gia.md) ngày 01/12. Người học chọn đúng nguồn giá theo chính sách giữ giá, tự tính tổng và viết hai assertion cho ca coupon dưới ngưỡng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L16 — Giỏ hàng và địa chỉ của khách](docs/sessions/L16-gio-hang-dia-chi.md) ngày 29/11. Người học tự sửa cảnh báo thiếu tồn, đạt 4/4 ca component với API giả lập, giải thích cần kiểm tra lại tồn khi checkout và dự đoán đúng địa chỉ khác tài khoản bị từ chối. Bàn giao session chính chọn bài tiếp theo.
@@ -56,7 +57,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L16 | DONE | 29/11/2026 | 29/11/2026 | [Thực hành và review L16](docs/sessions/L16-gio-hang-dia-chi.md), 4/4 ca component với API giả lập |
 | L17 | DONE | 30/11/2026 | 01/12/2026 | [Thực hành và review L17](docs/sessions/L17-tinh-tien-coupon-snapshot-gia.md), 3/3 ca CommerceIT được chọn và 7/7 PricingTest đạt |
 | L18 | DONE | 03/12/2026 | 04/12/2026 | [Ghi chú L18](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md), ca hai khách mua chiếc cuối đạt 1/1 với assertion mới |
-| L19 | NOT_STARTED | — | — | — |
+| L19 | DONE | 07/12/2026 | 07/12/2026 | [Thực hành và review L19](docs/sessions/L19-idempotency-khi-dat-hang.md), ca tích hợp lượt gửi lại đạt 1/1 với assertion mới |
 | L20 | NOT_STARTED | — | — | — |
 | L21 | NOT_STARTED | — | — | — |
 | L22 | NOT_STARTED | — | — | — |
@@ -92,6 +93,16 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 07/12/2026 — Review đạt L19
+
+- Người học chốt hành vi thử lại, đối chiếu key và hash với checkout GearHub, giải thích lượng giữ tồn vẫn là một chiếc khi hai request gửi cùng nội dung. Review có hướng dẫn về khóa dòng tài khoản và thời điểm trả đơn đã lưu.
+- Người học tự sửa test để kiểm tra `409 KEY_REUSED` và lượng giữ tồn sau khi đổi nội dung. Bản sửa đạt 1/1 CommerceIT và 7/7 PricingTest trên lần chạy với PostgreSQL test riêng. Chuyển L19 sang `DONE`.
+
+### 07/12/2026 — Mở bài L19
+
+- Đọc bàn giao L18 về thứ tự khóa, rollback và phép đếm số đơn. Working tree sạch trên `main` tại `8f5a22d` trước khi ghi tài liệu.
+- Mở L19 ở trạng thái `IN_PROGRESS`. Chờ người học dự đoán kết quả khi thử lại sau mất kết nối. Chưa có kết quả thực hành L19.
 
 ### 04/12/2026 — Review đạt L18
 
