@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 07/12/2026 (Asia/Bangkok).
+Cập nhật: 08/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L20 — Vòng đời đơn, hết hạn và hoàn tiền mô phỏng](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md) ngày 08/12. Người học lập bảng trạng thái, tự viết ba assertion cho ca thu tiền trễ và dự đoán đúng kết quả khi thanh toán đúng hạn commit trước. 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L19 — Idempotency khi đặt hàng](docs/sessions/L19-idempotency-khi-dat-hang.md) ngày 07/12. Người học bổ sung phép kiểm `409 KEY_REUSED` và lượng giữ tồn sau lượt bị từ chối. Test lượt gửi lại đạt trên PostgreSQL test riêng, ca đồng thời được review qua mã nguồn.
 - Đã hoàn thành [L18 — Checkout, transaction và cạnh tranh tồn kho](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md) ngày 04/12. Hai sơ đồ khóa, commit và rollback đã được review. Test hai khách mua chiếc cuối đạt trên PostgreSQL test riêng ngày 03/12.
 - Đã hoàn thành [L17 — Tính tiền, coupon và snapshot giá](docs/sessions/L17-tinh-tien-coupon-snapshot-gia.md) ngày 01/12. Người học chọn đúng nguồn giá theo chính sách giữ giá, tự tính tổng và viết hai assertion cho ca coupon dưới ngưỡng. Bàn giao session chính chọn bài tiếp theo.
@@ -58,7 +59,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L17 | DONE | 30/11/2026 | 01/12/2026 | [Thực hành và review L17](docs/sessions/L17-tinh-tien-coupon-snapshot-gia.md), 3/3 ca CommerceIT được chọn và 7/7 PricingTest đạt |
 | L18 | DONE | 03/12/2026 | 04/12/2026 | [Ghi chú L18](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md), ca hai khách mua chiếc cuối đạt 1/1 với assertion mới |
 | L19 | DONE | 07/12/2026 | 07/12/2026 | [Thực hành và review L19](docs/sessions/L19-idempotency-khi-dat-hang.md), ca tích hợp lượt gửi lại đạt 1/1 với assertion mới |
-| L20 | NOT_STARTED | — | — | — |
+| L20 | DONE | 08/12/2026 | 08/12/2026 | [Thực hành và review L20](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md), 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng |
 | L21 | NOT_STARTED | — | — | — |
 | L22 | NOT_STARTED | — | — | — |
 | L23 | NOT_STARTED | — | — | — |
@@ -93,6 +94,16 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 08/12/2026 — Review đạt L20
+
+- Người học hoàn thành bảng trạng thái đơn và thanh toán cho hủy, hết hạn và thu tiền trễ. Đã đối chiếu khóa dòng đơn và điều kiện tác vụ hết hạn qua mã nguồn. Người học dự đoán đúng ca thanh toán đúng hạn commit trước.
+- Người học tự viết ba assertion chứng minh đơn A vẫn hết hạn, khoản thu trễ chờ hoàn và B giữ chiếc cuối. Ca mới và bốn ca liên quan đạt trên PostgreSQL 17.6 test riêng, cùng 7/7 PricingTest. Chuyển L20 sang `DONE` theo yêu cầu chốt bài.
+
+### 08/12/2026 — Mở bài L20
+
+- Working tree sạch trên `main` tại `6bde6e0` trước khi cập nhật tài liệu. Commit này chứa các assertion L19 về `409 KEY_REUSED` và lượng giữ tồn trong `CommerceIT`.
+- Mở ghi chú L20 theo mẫu và chuyển sang `IN_PROGRESS`. Chờ quyết định xử lý đơn đầu tiên trong ca thanh toán đến trễ. Chưa có bài làm hoặc kết quả kiểm thử L20.
 
 ### 07/12/2026 — Review đạt L19
 

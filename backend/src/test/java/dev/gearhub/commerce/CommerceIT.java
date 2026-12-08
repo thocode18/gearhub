@@ -247,6 +247,26 @@ class CommerceIT {
   }
 
   @Test
+  void latePaymentAfterExpiryKeepsSecondBuyersReservation() {
+    db.exec("update skus set stock=1 where id=?", SKU);
+    var firstOrder = order("MOCK");
+    UUID firstId = oid(firstOrder);
+    db.exec("update orders set expires_at=now()-interval '1 second' where id=?", firstId);
+    orders.expireOrders();
+
+    UUID second = customer();
+    orders.checkout(second, UUID.randomUUID().toString(), checkout(address(second), "COD"));
+
+    orders.settle(payment(firstId), Db.number(firstOrder, "total"), true, "receipt-late");
+    var result = orders.detail(firstId, user, false);
+
+    // Viết ba assertion ở đây.
+    assertEquals("EXPIRED", result.get("status"));
+    assertEquals("REFUND_REQUIRED", result.get("payment_status"));
+    assertEquals(1, reserved());
+  }
+
+  @Test
   void failureReleasesStockOnlyOnce() {
     var o = order("MOCK");
     UUID id = oid(o);
