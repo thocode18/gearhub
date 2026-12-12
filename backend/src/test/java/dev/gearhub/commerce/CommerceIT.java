@@ -300,8 +300,23 @@ class CommerceIT {
     params.put("vnp_TransactionNo", "123456");
     params.put(
         "vnp_SecureHash", PaymentService.sign("test-secret", PaymentService.canonical(params)));
+    
     assertEquals("00", payments.ipn(params).get("RspCode"));
+    assertEquals(1,  Db.number(
+                db.one(
+                    "select count(*) message from notifications where order_id=? and account_id=? and message = ?",
+                    oid(o),
+                    user,
+                    "Đã nhận thanh toán."),
+                "message"));
     assertEquals("02", payments.ipn(params).get("RspCode"));
+    assertEquals(1,  Db.number(
+                db.one(
+                    "select count(*) message from notifications where order_id=? and account_id=? and message = ?",
+                    oid(o),
+                    user,
+                    "Đã nhận thanh toán."),
+                "message"));
     assertEquals(1, reserved());
   }
 

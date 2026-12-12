@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 08/12/2026 (Asia/Bangkok).
+Cập nhật: 12/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Tạm dừng [L21 — Cổng giả lập và VNPAY sandbox](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md). Đã review hai phép kiểm thông báo do người học tự viết và chạy đạt 4/4 ca tích hợp được chọn trên PostgreSQL test riêng. Phần thực hành với VNPAY sandbox chưa bắt đầu, quay lại khi có staging HTTPS sau L29. Bài có thể học tiếp trên máy cá nhân là L22.
 - Đã hoàn thành [L20 — Vòng đời đơn, hết hạn và hoàn tiền mô phỏng](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md) ngày 08/12. Người học lập bảng trạng thái, tự viết ba assertion cho ca thu tiền trễ và dự đoán đúng kết quả khi thanh toán đúng hạn commit trước. 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L19 — Idempotency khi đặt hàng](docs/sessions/L19-idempotency-khi-dat-hang.md) ngày 07/12. Người học bổ sung phép kiểm `409 KEY_REUSED` và lượng giữ tồn sau lượt bị từ chối. Test lượt gửi lại đạt trên PostgreSQL test riêng, ca đồng thời được review qua mã nguồn.
 - Đã hoàn thành [L18 — Checkout, transaction và cạnh tranh tồn kho](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md) ngày 04/12. Hai sơ đồ khóa, commit và rollback đã được review. Test hai khách mua chiếc cuối đạt trên PostgreSQL test riêng ngày 03/12.
@@ -30,6 +31,7 @@ Cập nhật: 08/12/2026 (Asia/Bangkok).
 |---|---|
 | NOT_STARTED | Chưa bắt đầu bài trong quy trình này |
 | IN_PROGRESS | Đang học hoặc còn bài tập/câu hỏi |
+| PAUSED | Người học chủ động tạm dừng bài và đã ghi điều kiện tiếp tục |
 | NEEDS_REVIEW | Có đầu ra nhưng chưa đủ review để kết luận hoàn thành |
 | DONE | Đã đạt điều kiện trong PLAN và có bằng chứng |
 | BLOCKED | Chưa thể tiếp tục vì phụ thuộc cụ thể; ghi nguyên nhân và cách gỡ |
@@ -60,7 +62,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L18 | DONE | 03/12/2026 | 04/12/2026 | [Ghi chú L18](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md), ca hai khách mua chiếc cuối đạt 1/1 với assertion mới |
 | L19 | DONE | 07/12/2026 | 07/12/2026 | [Thực hành và review L19](docs/sessions/L19-idempotency-khi-dat-hang.md), ca tích hợp lượt gửi lại đạt 1/1 với assertion mới |
 | L20 | DONE | 08/12/2026 | 08/12/2026 | [Thực hành và review L20](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md), 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng |
-| L21 | NOT_STARTED | — | — | — |
+| L21 | PAUSED | 09/12/2026 | — | [Ghi chú L21](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md), phần giao dịch và IPN sandbox chưa bắt đầu, tạm hoãn đến sau L29 |
 | L22 | NOT_STARTED | — | — | — |
 | L23 | NOT_STARTED | — | — | — |
 | L24 | NOT_STARTED | — | — | — |
@@ -94,6 +96,17 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 12/12/2026 — Tạm dừng L21 trước thực hành sandbox
+
+- Người học chọn quay lại phần giao dịch và IPN VNPAY sandbox khi đã triển khai staging ở L29. Ban đầu ghi `IN_PROGRESS` vì phần luồng thanh toán và test local đã có bằng chứng. Chưa thực hiện giao dịch thử hoặc nhận IPN từ máy chủ VNPAY.
+- Sau khi người học yêu cầu đặt trạng thái tạm dừng riêng, chuyển L21 sang `PAUSED` và ghi điều kiện tiếp tục trong ghi chú.
+- L22 là bài tiếp theo theo PLAN và có thể thực hành với Elasticsearch local.
+
+### 09/12/2026 — Mở bài L21
+
+- Working tree sạch trên `main` tại `9ab1e12` trước khi cập nhật tài liệu. Mở ghi chú L21 theo mẫu và chuyển sang `IN_PROGRESS`.
+- Bắt đầu với quyết định về trải nghiệm khách và trạng thái thanh toán khi trình duyệt về trước IPN. Chưa có bài làm, lần chạy test hay giao dịch sandbox của L21.
 
 ### 08/12/2026 — Review đạt L20
 
