@@ -117,7 +117,7 @@ Học đúng thứ tự 1–6 trong bảng theo lựa chọn của người họ
 
 Một bài được đánh dấu `DONE` khi người học giải thích được ý chính, hoàn thành đầu ra trong bảng, có kiểm tra phù hợp và ghi chú đủ để tiếp tục. Với bài phân tích, kiểm tra là review brief/user story/sơ đồ; không bắt buộc chạy test code. Với bài sửa code, ghi rõ test đã chạy, kết quả và giới hạn.
 
-Kết thúc buổi mà còn câu hỏi/bài tập thì giữ `IN_PROGRESS`; bài đã làm nhưng cần review thì dùng `NEEDS_REVIEW`. Không suy ra đã học xong từ code mẫu hay báo cáo test cũ. Trạng thái chi tiết ở `PROGRESS.md`.
+Kết thúc buổi mà còn câu hỏi hoặc bài tập thì giữ `IN_PROGRESS`. Khi người học chủ động tạm dừng bài, dùng `PAUSED` và ghi điều kiện tiếp tục. Bài đã làm nhưng cần review thì dùng `NEEDS_REVIEW`. Không suy ra đã học xong từ code mẫu hay báo cáo test cũ. Trạng thái chi tiết ở `PROGRESS.md`.
 
 Ở session chính, đọc tiến độ và ghi chú mới nhất, review đầu ra trước khi đề xuất bài tiếp theo. Không tự chuyển sang triển khai các tính năng ngoài chủ đề chỉ vì đã đóng buổi học. Những phát hiện ngoài phạm vi được ghi vào backlog của tiến độ.
 

@@ -63,7 +63,8 @@ Kết thúc buổi học tại đây. Hãy cập nhật ghi chú bài hiện t�
 - Câu hỏi, lỗi, bài tập hoặc kiểm tra còn thiếu.
 - Trạng thái theo tiêu chí của PLAN và bước cụ thể để tiếp tục.
 Chỉ đánh dấu DONE khi đã đủ bằng chứng; còn dở thì giữ IN_PROGRESS
-hoặc NEEDS_REVIEW. Tóm tắt ngắn phần bàn giao cho session chính.
+hoặc NEEDS_REVIEW. Nếu tôi yêu cầu tạm dừng bài, dùng PAUSED và ghi
+điều kiện tiếp tục. Tóm tắt ngắn phần bàn giao cho session chính.
 ```
 
 Không cần chép toàn bộ hội thoại vào ghi chú; chỉ giữ kiến thức, quyết định và bằng chứng cần cho buổi sau. Có thể lưu nhiều mục ngày/buổi trong cùng file Lxx. Nếu hết buổi trước khi xong bài, lần sau tiếp tục session đó.
