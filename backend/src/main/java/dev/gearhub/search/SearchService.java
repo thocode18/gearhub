@@ -111,10 +111,11 @@ public class SearchService {
                     Map.of(
                         "query",
                         q,
+                        "operator", "and",
                         "fields",
                         List.of("name^3", "description"),
                         "fuzziness",
-                        "AUTO"));
+                        "AUTO:4,6"));
         var body = new LinkedHashMap<String, Object>();
         body.put("query", Map.of("bool", Map.of("must", must, "filter", filter)));
         body.put("from", page * size);

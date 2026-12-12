@@ -4,7 +4,8 @@ Cập nhật: 12/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Tạm dừng [L21 — Cổng giả lập và VNPAY sandbox](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md). Đã review hai phép kiểm thông báo do người học tự viết và chạy đạt 4/4 ca tích hợp được chọn trên PostgreSQL test riêng. Phần thực hành với VNPAY sandbox chưa bắt đầu, quay lại khi có staging HTTPS sau L29. Bài có thể học tiếp trên máy cá nhân là L22.
+- Đã hoàn thành [L22 — Elasticsearch: mapping, tìm kiếm và bộ lọc](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md) ngày 12/12. Người học giải thích đúng cơ chế và tự chỉnh hai tham số truy vấn. Ba ca trên index thử và test tích hợp được chọn đều đạt. Bàn giao session chính chọn bài tiếp theo. Theo PLAN, L23 học outbox, retry và reindex.
+- Tạm dừng [L21 — Cổng giả lập và VNPAY sandbox](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md). Đã review hai phép kiểm thông báo do người học tự viết và chạy đạt 4/4 ca tích hợp được chọn trên PostgreSQL test riêng. Phần thực hành với VNPAY sandbox chưa bắt đầu, quay lại khi có staging HTTPS sau L29.
 - Đã hoàn thành [L20 — Vòng đời đơn, hết hạn và hoàn tiền mô phỏng](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md) ngày 08/12. Người học lập bảng trạng thái, tự viết ba assertion cho ca thu tiền trễ và dự đoán đúng kết quả khi thanh toán đúng hạn commit trước. 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L19 — Idempotency khi đặt hàng](docs/sessions/L19-idempotency-khi-dat-hang.md) ngày 07/12. Người học bổ sung phép kiểm `409 KEY_REUSED` và lượng giữ tồn sau lượt bị từ chối. Test lượt gửi lại đạt trên PostgreSQL test riêng, ca đồng thời được review qua mã nguồn.
 - Đã hoàn thành [L18 — Checkout, transaction và cạnh tranh tồn kho](docs/sessions/L18-checkout-transaction-canh-tranh-ton-kho.md) ngày 04/12. Hai sơ đồ khóa, commit và rollback đã được review. Test hai khách mua chiếc cuối đạt trên PostgreSQL test riêng ngày 03/12.
@@ -63,7 +64,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L19 | DONE | 07/12/2026 | 07/12/2026 | [Thực hành và review L19](docs/sessions/L19-idempotency-khi-dat-hang.md), ca tích hợp lượt gửi lại đạt 1/1 với assertion mới |
 | L20 | DONE | 08/12/2026 | 08/12/2026 | [Thực hành và review L20](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md), 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng |
 | L21 | PAUSED | 09/12/2026 | — | [Ghi chú L21](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md), phần giao dịch và IPN sandbox chưa bắt đầu, tạm hoãn đến sau L29 |
-| L22 | NOT_STARTED | — | — | — |
+| L22 | DONE | 12/12/2026 | 12/12/2026 | [Thực hành và review L22](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md), giải thích đạt, 3/3 ca trên index thử và 1/1 CommerceIT được chọn |
 | L23 | NOT_STARTED | — | — | — |
 | L24 | NOT_STARTED | — | — | — |
 | L25 | NOT_STARTED | — | — | — |
@@ -96,6 +97,17 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 12/12/2026 — Review đạt L22
+
+- Người học chốt các ca tìm kiếm, tự thêm `operator: and` và đổi `AUTO` thành `AUTO:4,6` sau hướng dẫn. Review cuối buổi xác nhận người học giải thích đúng khác biệt với `ILIKE`, điều kiện khớp token, dung sai theo độ dài và vai trò của `brand`/`price` trong mapping.
+- Đã kiểm tra tìm có dấu và không dấu ở lần đo ban đầu. Sau thay đổi, 3/3 ca trên index Elasticsearch riêng đạt, cùng 1/1 CommerceIT được chọn và 7/7 PricingTest trên lần chạy tích hợp với PostgreSQL test riêng. Mức hỗ trợ và giới hạn của từng phép kiểm nằm trong ghi chú L22.
+- Chuyển L22 sang `DONE`. Bài làm trong working tree trên `main` tại `e4bf88b`. Bàn giao phần đồng bộ tìm kiếm cho L23 theo PLAN.
+
+### 12/12/2026 — Mở bài L22
+
+- Quan sát trước khi cập nhật tài liệu: working tree sạch trên `main` tại `e4bf88b`. Mở ghi chú L22 theo mẫu và chuyển bài sang `IN_PROGRESS`.
+- Bắt đầu từ tiêu chí trả về sản phẩm khi khách gõ không dấu. Chưa có bài làm hoặc lần kiểm thử Elasticsearch của L22.
 
 ### 12/12/2026 — Tạm dừng L21 trước thực hành sandbox
 
