@@ -22,14 +22,38 @@ cd D:\Project\gearhub
 - Quản trị: lấy `BOOTSTRAP_EMAIL` và `BOOTSTRAP_PASSWORD` từ `.env` trên máy, đăng nhập rồi bật MFA tại `/account`. Không có mật khẩu quản trị mặc định trong Git.
 - Dừng: `./scripts/stop-local.ps1`. Nhật ký: `.runtime/`.
 
-Chế độ portable dùng PostgreSQL tại `127.0.0.1:55432`, xác thực trust chỉ cho thực hành local; không dùng cấu hình này trên VPS. Elasticsearch tắt trong chế độ này; tìm kiếm tự dùng PostgreSQL. Mailpit chỉ bắt email, không gửi ra người nhận thật.
+Chế độ portable dùng PostgreSQL tại `127.0.0.1:55432`, xác thực trust chỉ cho thực hành local; không dùng cấu hình này trên VPS. Mailpit chỉ bắt email, không gửi ra người nhận thật.
 
-Để bật Elasticsearch portable (tải bản chính thức 9.1.0, heap 512 MB):
+### Chuyển chế độ tìm kiếm local
+
+Chạy các lệnh dưới đây trong PowerShell 7 tại thư mục GearHub. `-SkipBuild` dùng lại bản build backend và các gói frontend đã cài. Nếu chưa có bản build local, bỏ `-SkipBuild`.
+
+**Bật tìm kiếm Elasticsearch**
+
+Script `start-search.ps1` khởi động Elasticsearch 9.1.0 tại `127.0.0.1:59200` với heap 512 MB và tải bản portable nếu cần. Sau đó `-WithSearch` khởi động backend với Elasticsearch và worker đồng bộ index.
 
 ```powershell
 .\scripts\start-search.ps1
 .\scripts\start-local.ps1 -SkipBuild -WithSearch
 ```
+
+**Quay về tìm kiếm PostgreSQL**
+
+Khởi động lại backend với cấu hình tìm kiếm mặc định. Lệnh này dùng được khi Elasticsearch vẫn đang chạy.
+
+```powershell
+.\scripts\start-local.ps1 -SkipBuild
+```
+
+**Kiểm tra chế độ đang dùng**
+
+Sau khi backend khởi động, API trả `elasticsearch` hoặc `postgresql` trong trường `engine`.
+
+```powershell
+(Invoke-RestMethod 'http://127.0.0.1:8080/api/v1/search?q=keychron').engine
+```
+
+PostgreSQL lưu dữ liệu sản phẩm ở cả hai chế độ. Khi truy vấn Elasticsearch gặp lỗi, GearHub dùng PostgreSQL để tìm kiếm.
 
 ## Chạy toàn bộ bằng Docker Compose
 
