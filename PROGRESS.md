@@ -1,10 +1,11 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 12/12/2026 (Asia/Bangkok).
+Cập nhật: 13/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Đã hoàn thành [L22 — Elasticsearch: mapping, tìm kiếm và bộ lọc](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md) ngày 12/12. Người học giải thích đúng cơ chế và tự chỉnh hai tham số truy vấn. Ba ca trên index thử và test tích hợp được chọn đều đạt. Bàn giao session chính chọn bài tiếp theo. Theo PLAN, L23 học outbox, retry và reindex.
+- Đã hoàn thành [L23 — Outbox, retry và reindex](docs/sessions/L23-outbox-retry-reindex.md). Ca tắt và bật lại Elasticsearch test đạt. Người học tự sửa hai assertion sau review, đạt 6/6 ca khi chạy với hai phản hồi thật đã lưu và bốn ca đối chứng. Bàn giao session chính chọn bài tiếp theo.
+- Đã hoàn thành [L22 — Elasticsearch: mapping, tìm kiếm và bộ lọc](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md) ngày 12/12. Người học giải thích đúng cơ chế và tự chỉnh hai tham số truy vấn. Ba ca trên index thử và test tích hợp được chọn đều đạt.
 - Tạm dừng [L21 — Cổng giả lập và VNPAY sandbox](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md). Đã review hai phép kiểm thông báo do người học tự viết và chạy đạt 4/4 ca tích hợp được chọn trên PostgreSQL test riêng. Phần thực hành với VNPAY sandbox chưa bắt đầu, quay lại khi có staging HTTPS sau L29.
 - Đã hoàn thành [L20 — Vòng đời đơn, hết hạn và hoàn tiền mô phỏng](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md) ngày 08/12. Người học lập bảng trạng thái, tự viết ba assertion cho ca thu tiền trễ và dự đoán đúng kết quả khi thanh toán đúng hạn commit trước. 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L19 — Idempotency khi đặt hàng](docs/sessions/L19-idempotency-khi-dat-hang.md) ngày 07/12. Người học bổ sung phép kiểm `409 KEY_REUSED` và lượng giữ tồn sau lượt bị từ chối. Test lượt gửi lại đạt trên PostgreSQL test riêng, ca đồng thời được review qua mã nguồn.
@@ -65,7 +66,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L20 | DONE | 08/12/2026 | 08/12/2026 | [Thực hành và review L20](docs/sessions/L20-vong-doi-don-het-han-hoan-tien.md), 5/5 ca tích hợp được chọn đạt trên PostgreSQL test riêng |
 | L21 | PAUSED | 09/12/2026 | — | [Ghi chú L21](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md), phần giao dịch và IPN sandbox chưa bắt đầu, tạm hoãn đến sau L29 |
 | L22 | DONE | 12/12/2026 | 12/12/2026 | [Thực hành và review L22](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md), giải thích đạt, 3/3 ca trên index thử và 1/1 CommerceIT được chọn |
-| L23 | NOT_STARTED | — | — | — |
+| L23 | DONE | 13/12/2026 | 13/12/2026 | [Ghi chú L23](docs/sessions/L23-outbox-retry-reindex.md), ca gián đoạn thật đạt và bản assertion cuối đạt 6/6 ca |
 | L24 | NOT_STARTED | — | — | — |
 | L25 | NOT_STARTED | — | — | — |
 | L26 | NOT_STARTED | — | — | — |
@@ -97,6 +98,21 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 13/12/2026 — Review đạt L23
+
+- Người học tự sửa `Assert-Search.ps1` sau gợi ý về `Where-Object`. Script đạt với hai phản hồi thật đã lưu và bốn ca đối chứng, gồm sản phẩm đúng ở vị trí thứ hai, sai engine, ID và tên thuộc hai item khác nhau, và danh sách rỗng.
+- Kết hợp phần giải thích transaction, retry, reindex với ca gián đoạn thật và bài assertion đạt, chuyển L23 sang `DONE`. Bản assertion được chạy lại trên phản hồi đã lưu. Ca tắt và bật Elasticsearch thật đã thực hiện ở lượt kiểm chứng trước.
+
+### 13/12/2026 — Kiểm chứng gián đoạn L23
+
+- Đã chạy ca sửa tên Keychron K2 khi Elasticsearch test dừng trên PostgreSQL 17.6 và Elasticsearch 9.1.0 test riêng. Sau khi bật lại cùng index, worker tự đồng bộ. Tên mới có trong Elasticsearch và truy vấn trả một sản phẩm cùng ID, outbox từ 1 về 0. Đã dừng các dịch vụ test.
+- Người học tự viết phần kiểm tra `engine`, ID và tên. Đã review và chạy thử script trên hai phản hồi thật. Cả hai lượt dừng ở `Should` vì script chạy ngoài Pester. Phần kiểm tra sản phẩm vẫn lấy `items[0]`. Chờ bản sửa để chạy lại trên phản hồi đã lưu.
+
+### 13/12/2026 — Mở bài L23
+
+- Working tree sạch trên `main` tại `fc1dcb4` trước khi cập nhật tài liệu. Commit đã chứa hai thay đổi truy vấn của người học và ghi chú bàn giao L22.
+- Mở ghi chú L23 theo mẫu và chuyển sang `IN_PROGRESS`. Chờ người học chốt hành vi lưu và tìm kiếm khi Elasticsearch gián đoạn. Chưa có bài làm hoặc kết quả chạy test L23.
 
 ### 12/12/2026 — Review đạt L22
 
