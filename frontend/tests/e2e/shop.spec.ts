@@ -105,12 +105,21 @@ test("checkout, payment, realtime across browsers and offline recovery", async (
     await page.reload(); // Restore a fresh JS context through HttpOnly refresh.
     await expect(page.locator(".badge.paid")).toBeVisible();
 
+    const unreadBadge = page
+      .getByRole("button", { name: "Thông báo", exact: true })
+      .locator(".count");
+
+    await expect(unreadBadge).toHaveText(/^\d+$/);
+    const unreadBefore = Number(await unreadBadge.textContent());
     await page.context().setOffline(true);
     await other
       .getByRole("button", { name: "Hủy đơn hàng", exact: true })
       .click();
     await expect(other.locator(".badge.cancelled")).toBeVisible();
     await page.context().setOffline(false);
+    await expect(unreadBadge).toHaveText(`${unreadBefore + 1}`, {
+      timeout: 15000,
+    });
     // A paid order is not polled, so reconnect must reconcile the missed change.
     await expect(page.locator(".badge.cancelled")).toBeVisible({
       timeout: 15000,

@@ -4,6 +4,7 @@ Cập nhật: 13/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L24 — SSE, thông báo bền vững và reconnect](docs/sessions/L24-sse-thong-bao-ben-vung-reconnect.md). Người học giải thích được rollback, sự kiện lặp và hết hạn phiên, đồng thời tự thêm phép kiểm số chưa đọc. Ca hủy đơn Playwright với hai phiên local đạt `1/1`. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L23 — Outbox, retry và reindex](docs/sessions/L23-outbox-retry-reindex.md). Ca tắt và bật lại Elasticsearch test đạt. Người học tự sửa hai assertion sau review, đạt 6/6 ca khi chạy với hai phản hồi thật đã lưu và bốn ca đối chứng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L22 — Elasticsearch: mapping, tìm kiếm và bộ lọc](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md) ngày 12/12. Người học giải thích đúng cơ chế và tự chỉnh hai tham số truy vấn. Ba ca trên index thử và test tích hợp được chọn đều đạt.
 - Tạm dừng [L21 — Cổng giả lập và VNPAY sandbox](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md). Đã review hai phép kiểm thông báo do người học tự viết và chạy đạt 4/4 ca tích hợp được chọn trên PostgreSQL test riêng. Phần thực hành với VNPAY sandbox chưa bắt đầu, quay lại khi có staging HTTPS sau L29.
@@ -67,7 +68,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L21 | PAUSED | 09/12/2026 | — | [Ghi chú L21](docs/sessions/L21-cong-gia-lap-vnpay-sandbox.md), phần giao dịch và IPN sandbox chưa bắt đầu, tạm hoãn đến sau L29 |
 | L22 | DONE | 12/12/2026 | 12/12/2026 | [Thực hành và review L22](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md), giải thích đạt, 3/3 ca trên index thử và 1/1 CommerceIT được chọn |
 | L23 | DONE | 13/12/2026 | 13/12/2026 | [Ghi chú L23](docs/sessions/L23-outbox-retry-reindex.md), ca gián đoạn thật đạt và bản assertion cuối đạt 6/6 ca |
-| L24 | NOT_STARTED | — | — | — |
+| L24 | DONE | 13/12/2026 | 13/12/2026 | [Ghi chú L24](docs/sessions/L24-sse-thong-bao-ben-vung-reconnect.md), hỏi đáp đạt, assertion người học tự thêm và ca Playwright hai phiên đạt `1/1` |
 | L25 | NOT_STARTED | — | — | — |
 | L26 | NOT_STARTED | — | — | — |
 | L27 | NOT_STARTED | — | — | — |
@@ -98,6 +99,21 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 13/12/2026 — Chốt L24
+
+- Người học tự thêm phép kiểm lấy số chưa đọc trước khi ngắt mạng và chờ số đó tăng đúng một sau khi nối lại. Playwright desktop đạt `1/1` với hai phiên đăng nhập riêng. Phiên bị ngắt thấy đơn **Đã hủy** và chuông tăng đúng một sau khi online.
+- Review đạt phần giải thích rollback, sự kiện lặp và hết hạn phiên. Các ca chuyển sang **Đang giao**, rollback, lặp sự kiện, hết hạn phiên và đồng bộ qua API khi SSE còn ngắt chưa được diễn tập riêng. Chuyển `DONE` theo đầu ra trong PLAN và bàn giao session chính.
+
+### 13/12/2026 — Review bài thực hành L24
+
+- Người học thêm phép kiểm số trên chuông sau khi kết nối lại. Ca Playwright desktop đạt `1/1` trên GearHub local với hai phiên trình duyệt. Phiên offline thấy đơn **Đã hủy** và số chưa đọc tăng đúng một sau khi online lại.
+- Giữ `IN_PROGRESS`. Ca sự kiện lặp và hết hạn phiên đã được đối chiếu qua mã nguồn, còn phần người học giải thích và chốt bài.
+
+### 13/12/2026 — Mở bài L24
+
+- Working tree sạch trên `main` tại `1901833` trước khi cập nhật tài liệu. Commit đã chứa ghi chú L23 với trạng thái `DONE`.
+- Mở ghi chú L24 theo mẫu và chuyển sang `IN_PROGRESS`. Chờ người học chốt hành vi khi khách có mạng lại. Phần đọc code, bài thực hành và kiểm chứng local sẽ thực hiện sau bước này.
 
 ### 13/12/2026 — Review đạt L23
 
