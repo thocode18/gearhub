@@ -636,7 +636,14 @@ class CommerceIT {
     request = new org.springframework.mock.web.MockHttpServletRequest();
     request.getSession().setAttribute("linkUser", user);
     response = new org.springframework.mock.web.MockHttpServletResponse();
+    UUID secondUser = customer();
+    org.mockito.Mockito.when(identity.getEmail())
+        .thenReturn(db.one("select email from accounts where id=?", secondUser).get("email").toString());
     oauth.onAuthenticationSuccess(request, response, authentication);
+    var linked = db.one(
+    "select account_id from oauth_accounts where provider='google' and subject=?",
+    identity.getSubject());
+    assertEquals(user, Db.id(linked.get("account_id")));
     String code = response.getRedirectedUrl().split("#code=")[1];
     assertEquals(true, auth.oauthExchange(code).get("mfaRequired"));
     assertThrows(Problem.class, () -> auth.oauthExchange(code));
