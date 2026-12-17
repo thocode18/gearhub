@@ -378,8 +378,13 @@ class CommerceIT {
     assertNotNull(
         auth.mfaChallenge(challenge.get("challenge").toString(), backup).get("accessToken"));
     var second = auth.completeLogin(account);
-    assertThrows(
+    Problem error = assertThrows(
         Problem.class, () -> auth.mfaChallenge(second.get("challenge").toString(), backup));
+    assertEquals("INVALID_MFA", error.code);
+    var third = auth.completeLogin(account);
+    Problem error2 = assertThrows(
+        Problem.class, () -> auth.mfaChallenge(third.get("challenge").toString(), "invalid-code"));
+    assertEquals("INVALID_MFA", error2.code);
   }
 
   @Test

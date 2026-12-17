@@ -1,10 +1,11 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 15/12/2026 (Asia/Bangkok).
+Cập nhật: 17/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
-- Đã hoàn thành [L25 — Google OIDC và liên kết tài khoản](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md). Review đạt phần nhận diện danh tính và MFA. Ca tích hợp đạt 1/1 trên PostgreSQL test riêng, người học báo cả bốn ca với Google thật đều đạt. Bàn giao session chính, bài kế tiếp theo PLAN là L26.
+- Đã hoàn thành [L26 — TOTP, mã khôi phục và mức xác thực của phiên](docs/sessions/L26-totp-ma-khoi-phuc-muc-xac-thuc.md). Người học tự bật MFA, thử phiên cũ trên hai trình duyệt với tài khoản khách, tự thêm hai phép kiểm và giải thích đúng cơ chế tiêu thụ mã khôi phục. Hai ca tích hợp đạt 2/2 trên PostgreSQL test riêng. Bàn giao session chính. Bài tiếp theo theo PLAN là L27.
+- Đã hoàn thành [L25 — Google OIDC và liên kết tài khoản](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md). Review đạt phần nhận diện danh tính và MFA. Ca tích hợp đạt 1/1 trên PostgreSQL test riêng, người học báo cả bốn ca với Google thật đều đạt.
 - Đã hoàn thành [L24 — SSE, thông báo bền vững và reconnect](docs/sessions/L24-sse-thong-bao-ben-vung-reconnect.md). Người học giải thích được rollback, sự kiện lặp và hết hạn phiên, đồng thời tự thêm phép kiểm số chưa đọc. Ca hủy đơn Playwright với hai phiên local đạt `1/1`. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L23 — Outbox, retry và reindex](docs/sessions/L23-outbox-retry-reindex.md). Ca tắt và bật lại Elasticsearch test đạt. Người học tự sửa hai assertion sau review, đạt 6/6 ca khi chạy với hai phản hồi thật đã lưu và bốn ca đối chứng. Bàn giao session chính chọn bài tiếp theo.
 - Đã hoàn thành [L22 — Elasticsearch: mapping, tìm kiếm và bộ lọc](docs/sessions/L22-elasticsearch-mapping-tim-kiem-bo-loc.md) ngày 12/12. Người học giải thích đúng cơ chế và tự chỉnh hai tham số truy vấn. Ba ca trên index thử và test tích hợp được chọn đều đạt.
@@ -71,7 +72,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L23 | DONE | 13/12/2026 | 13/12/2026 | [Ghi chú L23](docs/sessions/L23-outbox-retry-reindex.md), ca gián đoạn thật đạt và bản assertion cuối đạt 6/6 ca |
 | L24 | DONE | 13/12/2026 | 13/12/2026 | [Ghi chú L24](docs/sessions/L24-sse-thong-bao-ben-vung-reconnect.md), hỏi đáp đạt, assertion người học tự thêm và ca Playwright hai phiên đạt `1/1` |
 | L25 | DONE | 14/12/2026 | 15/12/2026 | [Ghi chú L25](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md), review đạt, test tích hợp đạt 1/1, người học báo đạt 4/4 ca với Google thật |
-| L26 | NOT_STARTED | — | — | — |
+| L26 | DONE | 16/12/2026 | 17/12/2026 | [Ghi chú L26](docs/sessions/L26-totp-ma-khoi-phuc-muc-xac-thuc.md), demo A/B với tài khoản khách, review đạt phần giải thích và assertion, 2/2 ca tích hợp |
 | L27 | NOT_STARTED | — | — | — |
 | L28 | NOT_STARTED | — | — | — |
 | L29 | NOT_STARTED | — | — | — |
@@ -100,6 +101,15 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 17/12/2026 — Chốt L26
+
+- Người học tự bật MFA và quan sát phiên cũ về trang đăng nhập trên trình duyệt B. Đã review hai phép kiểm mã sai và mã khôi phục dùng lại do người học thêm. Hai ca tích hợp đã chọn đạt trên PostgreSQL test riêng.
+- Người học giải thích đúng vai trò của kết quả lệnh xóa khi hai yêu cầu cùng dùng một mã khôi phục. Chuyển L26 sang `DONE` và bàn giao session chính.
+
+### 16/12/2026 — Mở bài L26
+
+- Nhận bàn giao L25. Working tree sạch trên `main` tại `fa34a0c` trước khi cập nhật tài liệu. Đã mở ghi chú L26 theo mẫu và đặt câu hỏi về hai trình duyệt. Chưa chạy test L26.
 
 ### 15/12/2026 — Chốt L25
 
