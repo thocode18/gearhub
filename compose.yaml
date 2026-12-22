@@ -35,6 +35,11 @@ services:
       ELASTIC_URL: http://elasticsearch:9200
       UPLOAD_DIR: /data/uploads
     volumes: [uploads:/data/uploads]
+    healthcheck:
+      test: [CMD-SHELL, 'curl -f http://localhost:8080/actuator/health || exit 1']
+      interval: 5s
+      timeout: 3s
+      retries: 20
     depends_on:
       postgres: {condition: service_healthy}
     restart: unless-stopped
@@ -42,7 +47,8 @@ services:
     build: ./frontend
     image: ${FRONTEND_IMAGE:-gearhub-web:local}
     ports: ['127.0.0.1:${HTTP_PORT:-8088}:80']
-    depends_on: [backend]
+    depends_on:
+      backend: {condition: service_healthy}
     restart: unless-stopped
 volumes:
   postgres-data:

@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 17/12/2026 (Asia/Bangkok).
+Cập nhật: 22/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L27 — Dockerfile, Compose và cấu hình môi trường](docs/sessions/L27-dockerfile-compose-cau-hinh-moi-truong.md) ngày 22/12. Người học tự bổ sung healthcheck và điều kiện chờ `service_healthy`, build 2/2 image, chạy năm container, kiểm chứng file volume qua thay backend và ca healthcheck lỗi/phục hồi. GearHub cũng qua smoke sau khi chuyển ổ đĩa Docker sang D. Đã dừng stack test, giữ volume và image. Bàn giao session chính chọn L28 theo PLAN.
 - Đã hoàn thành [L26 — TOTP, mã khôi phục và mức xác thực của phiên](docs/sessions/L26-totp-ma-khoi-phuc-muc-xac-thuc.md). Người học tự bật MFA, thử phiên cũ trên hai trình duyệt với tài khoản khách, tự thêm hai phép kiểm và giải thích đúng cơ chế tiêu thụ mã khôi phục. Hai ca tích hợp đạt 2/2 trên PostgreSQL test riêng. Bàn giao session chính. Bài tiếp theo theo PLAN là L27.
 - Đã hoàn thành [L25 — Google OIDC và liên kết tài khoản](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md). Review đạt phần nhận diện danh tính và MFA. Ca tích hợp đạt 1/1 trên PostgreSQL test riêng, người học báo cả bốn ca với Google thật đều đạt.
 - Đã hoàn thành [L24 — SSE, thông báo bền vững và reconnect](docs/sessions/L24-sse-thong-bao-ben-vung-reconnect.md). Người học giải thích được rollback, sự kiện lặp và hết hạn phiên, đồng thời tự thêm phép kiểm số chưa đọc. Ca hủy đơn Playwright với hai phiên local đạt `1/1`. Bàn giao session chính chọn bài tiếp theo.
@@ -73,7 +74,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L24 | DONE | 13/12/2026 | 13/12/2026 | [Ghi chú L24](docs/sessions/L24-sse-thong-bao-ben-vung-reconnect.md), hỏi đáp đạt, assertion người học tự thêm và ca Playwright hai phiên đạt `1/1` |
 | L25 | DONE | 14/12/2026 | 15/12/2026 | [Ghi chú L25](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md), review đạt, test tích hợp đạt 1/1, người học báo đạt 4/4 ca với Google thật |
 | L26 | DONE | 16/12/2026 | 17/12/2026 | [Ghi chú L26](docs/sessions/L26-totp-ma-khoi-phuc-muc-xac-thuc.md), demo A/B với tài khoản khách, review đạt phần giải thích và assertion, 2/2 ca tích hợp |
-| L27 | NOT_STARTED | — | — | — |
+| L27 | DONE | 19/12/2026 | 22/12/2026 | [Ghi chú L27](docs/sessions/L27-dockerfile-compose-cau-hinh-moi-truong.md), review đạt, build 2/2, smoke, kiểm chứng volume và ca healthcheck lỗi/phục hồi đạt trên stack test |
 | L28 | NOT_STARTED | — | — | — |
 | L29 | NOT_STARTED | — | — | — |
 | L30 | NOT_STARTED | — | — | — |
@@ -101,6 +102,22 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 22/12/2026 — Chốt L27
+
+- Người học tự bổ sung healthcheck backend và điều kiện `service_healthy` cho frontend sau review. Tự build hai image, chạy năm container và kiểm chứng file trên volume vẫn tồn tại qua thay backend.
+- Đã kiểm chứng ca healthcheck sai cổng: backend unhealthy, frontend không khởi động. Phục hồi cấu hình đúng đem lại backend healthy, frontend hoạt động và API HTTP 200. Người học giải thích đúng phạm vi điều kiện khởi động.
+- Người học chuyển ổ đĩa Docker từ C sang D, trợ giảng xác nhận image, volume, health, API và file test còn. Dừng 5/5 container test theo yêu cầu, giữ ba volume và hai image tag `l27`. Chốt `DONE`, bàn giao session chính chọn L28. L21 tiếp tục PAUSED đến sau L29.
+
+### 22/12/2026 — Chuẩn bị thực hành L27
+
+- Người học đã cài Docker Desktop và WSL 2 theo hướng dẫn. Trợ giảng khởi động Desktop, xác nhận Linux Engine/Compose và chạy thành công `hello-world`.
+- Cấu hình test riêng `gearhub-l27` đã qua `docker compose config --quiet`; kiểm tra cổng, image, volume và secrets test. Tiếp tục build và chạy GearHub. Giữ `IN_PROGRESS`.
+
+### 19/12/2026 — Mở bài L27
+
+- Working tree sạch trên `main` tại `6900b83` trước khi cập nhật tài liệu. Nhận bàn giao L26 đã DONE, giữ L21 PAUSED đến khi có staging sau L29.
+- Mở ghi chú theo mẫu và chuyển L27 sang `IN_PROGRESS`. Chờ người học đề xuất cách đóng gói và khởi chạy hệ thống. Chưa kiểm tra Docker hay build/chạy container.
 
 ### 17/12/2026 — Chốt L26
 
