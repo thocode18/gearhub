@@ -1,9 +1,10 @@
 # GearHub — Tiến độ học
 
-Cập nhật: 22/12/2026 (Asia/Bangkok).
+Cập nhật: 26/12/2026 (Asia/Bangkok).
 
 ## Điểm tiếp tục
 
+- Đã hoàn thành [L28 — Jenkins CI và kiểm tra chất lượng](docs/sessions/L28-jenkins-ci.md). Tiếp theo là L29 — VPS staging, Nginx và HTTPS. Bắt đầu bằng yêu cầu truy cập staging và kiểm tra hạ tầng hiện có.
 - Đã hoàn thành [L27 — Dockerfile, Compose và cấu hình môi trường](docs/sessions/L27-dockerfile-compose-cau-hinh-moi-truong.md) ngày 22/12. Người học tự bổ sung healthcheck và điều kiện chờ `service_healthy`, build 2/2 image, chạy năm container, kiểm chứng file volume qua thay backend và ca healthcheck lỗi/phục hồi. GearHub cũng qua smoke sau khi chuyển ổ đĩa Docker sang D. Đã dừng stack test, giữ volume và image. Bàn giao session chính chọn L28 theo PLAN.
 - Đã hoàn thành [L26 — TOTP, mã khôi phục và mức xác thực của phiên](docs/sessions/L26-totp-ma-khoi-phuc-muc-xac-thuc.md). Người học tự bật MFA, thử phiên cũ trên hai trình duyệt với tài khoản khách, tự thêm hai phép kiểm và giải thích đúng cơ chế tiêu thụ mã khôi phục. Hai ca tích hợp đạt 2/2 trên PostgreSQL test riêng. Bàn giao session chính. Bài tiếp theo theo PLAN là L27.
 - Đã hoàn thành [L25 — Google OIDC và liên kết tài khoản](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md). Review đạt phần nhận diện danh tính và MFA. Ca tích hợp đạt 1/1 trên PostgreSQL test riêng, người học báo cả bốn ca với Google thật đều đạt.
@@ -75,7 +76,7 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 | L25 | DONE | 14/12/2026 | 15/12/2026 | [Ghi chú L25](docs/sessions/L25-google-oidc-lien-ket-tai-khoan.md), review đạt, test tích hợp đạt 1/1, người học báo đạt 4/4 ca với Google thật |
 | L26 | DONE | 16/12/2026 | 17/12/2026 | [Ghi chú L26](docs/sessions/L26-totp-ma-khoi-phuc-muc-xac-thuc.md), demo A/B với tài khoản khách, review đạt phần giải thích và assertion, 2/2 ca tích hợp |
 | L27 | DONE | 19/12/2026 | 22/12/2026 | [Ghi chú L27](docs/sessions/L27-dockerfile-compose-cau-hinh-moi-truong.md), review đạt, build 2/2, smoke, kiểm chứng volume và ca healthcheck lỗi/phục hồi đạt trên stack test |
-| L28 | NOT_STARTED | — | — | — |
+| L28 | DONE | 24/12/2026 | 26/12/2026 | [Ghi chú L28](docs/sessions/L28-jenkins-ci.md), Jenkins thật xanh → đỏ → xanh, build #8 đạt 36/36 gồm Elasticsearch |
 | L29 | NOT_STARTED | — | — | — |
 | L30 | NOT_STARTED | — | — | — |
 | L31 | NOT_STARTED | — | — | — |
@@ -102,6 +103,12 @@ Tên chủ đề và đầu ra thuộc `PLAN.md`. Chỉ tạo thêm file ghi ch�
 - L03 → rà soát dependency: npm báo 5 moderate severity vulnerabilities trong output người học gửi; chưa đọc báo cáo audit chi tiết, chưa chạy audit fix hoặc nâng phiên bản.
 
 ## Nhật ký bàn giao
+
+### 26/12/2026 — Chốt L28
+
+- Người học tự dựng controller và agent Linux, viết stage, tạo lỗi assertion trên bản sao backend rồi sửa. Jenkins ghi nhận #1 đạt, #2 thất bại đúng dòng 27, #3 đạt lại. Đã đóng gói JAR và chạy Maven verify.
+- Người học sửa kết nối Testcontainers, đọc ca bị bỏ qua và bổ sung Elasticsearch riêng. Đối chiếu báo cáo #8 đạt 7 unit test và 29 integration test. Review đạt điều kiện phát hành và cách đọc báo cáo. Job thực hành chạy backend riêng.
+- Bàn giao L29, giữ L21 PAUSED đến khi có staging HTTPS sau L29.
 
 ### 22/12/2026 — Chốt L27
 
